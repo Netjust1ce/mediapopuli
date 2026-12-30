@@ -1,0 +1,1026 @@
+[
+  {
+    "kind": "reports",
+    "slug": "mp-1",
+    "payload": {
+      "id": "mp-1",
+      "theme": "Agriculture & Économie sociale",
+      "format": "Audiovisuel",
+      "region": "Casamance, Sénégal",
+      "readTime": "04:15 vidéo",
+      "image": "assets/watermarked_img_732413173860198343.webp",
+      "videoUrl": "",
+      "title": "Coopératives maraîchères et pompage solaire en Casamance",
+      "excerpt": "Reportage audiovisuel sur les potentiels socio-économiques et l'adaptation agricole.",
+      "body": [
+        "En Casamance, plusieurs groupements de productrices mutualisent l'irrigation solaire pour sécuriser les récoltes et dynamiser l'économie sociale locale."
+      ]
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "reports",
+    "slug": "mp-2",
+    "payload": {
+      "id": "mp-2",
+      "theme": "Santé",
+      "format": "Écrit",
+      "region": "Matam & Saint-Louis, Sénégal",
+      "readTime": "5 min",
+      "image": "assets/watermarked_img_2092023143138876546.webp",
+      "videoUrl": "",
+      "title": "Système sanitaire local : le rôle clé des relais communautaires",
+      "excerpt": "Enquête écrite sur la santé maternelle, la démographie rurale et l'accès aux soins primaires.",
+      "body": [
+        "Dans les zones rurales du nord du Sénégal, les relais communautaires assurent la prévention et l'orientation vers les postes de santé."
+      ]
+    },
+    "position": 1,
+    "status": "published"
+  },
+  {
+    "kind": "reports",
+    "slug": "mp-3",
+    "payload": {
+      "id": "mp-3",
+      "theme": "Éducation et Formation",
+      "format": "Écrit",
+      "region": "Tambacounda, Sénégal",
+      "readTime": "6 min",
+      "image": "assets/watermarked_img_1768430805900277614.webp",
+      "videoUrl": "",
+      "title": "Éducation et formation professionnelle des jeunes en milieu rural",
+      "excerpt": "Reportage sur l'insertion économique des jeunes et le maintien scolaire dans les régions de l'Est.",
+      "body": [
+        "Les centres de formation adaptés aux réalités agro-écologiques locales ouvrent de nouvelles perspectives d'emploi."
+      ]
+    },
+    "position": 2,
+    "status": "published"
+  },
+  {
+    "kind": "reports",
+    "slug": "mp-4",
+    "payload": {
+      "id": "mp-4",
+      "theme": "Genre",
+      "format": "Écrit",
+      "region": "Kaolack & Fatick, Sénégal",
+      "readTime": "5 min",
+      "image": "assets/watermarked_img_2092023143138876546.webp",
+      "videoUrl": "",
+      "title": "Accès des femmes au foncier et leadership local",
+      "excerpt": "Comment les médiations communales sécurisent l'activité économique des femmes rurales.",
+      "body": [
+        "En croisant données foncières et témoignages, ce dossier éclaire les progrès concrets de l'équité territoriale."
+      ]
+    },
+    "position": 3,
+    "status": "published"
+  },
+  {
+    "kind": "reports",
+    "slug": "mp-5",
+    "payload": {
+      "id": "mp-5",
+      "theme": "Droits humains",
+      "format": "Audiovisuel",
+      "region": "Ziguinchor, Sénégal",
+      "readTime": "04:05 vidéo",
+      "image": "assets/watermarked_img_9480269819384230893.webp",
+      "videoUrl": "",
+      "title": "État civil et cliniques juridiques mobiles de proximité",
+      "excerpt": "Reportage audiovisuel sur l'accès aux actes de naissance et aux droits fondamentaux.",
+      "body": [
+        "Les audiences foraines mobiles rapprochent l'état civil et l'assistance juridique des familles rurales."
+      ]
+    },
+    "position": 4,
+    "status": "published"
+  },
+  {
+    "kind": "reports",
+    "slug": "mp-handicap",
+    "payload": {
+      "id": "mp-handicap",
+      "theme": "Handicap",
+      "format": "Écrit",
+      "region": "Thiès & Dakar, Sénégal",
+      "readTime": "5 min",
+      "image": "assets/watermarked_img_1768430805900277614.webp",
+      "videoUrl": "",
+      "title": "Inclusion des personnes en situation de handicap dans la formation locale",
+      "excerpt": "Enquête sur l'accessibilité des centres de formation professionnelle et des services publics au Sénégal.",
+      "body": [
+        "Des collectivités pilotes adaptent leurs infrastructures et programmes de formation pour garantir l'autonomie professionnelle des personnes en situation de handicap."
+      ]
+    },
+    "position": 5,
+    "status": "published"
+  },
+  {
+    "kind": "reports",
+    "slug": "mp-6",
+    "payload": {
+      "id": "mp-6",
+      "theme": "Gouvernance locale",
+      "format": "Écrit",
+      "region": "Dakar & Thiès, Sénégal",
+      "readTime": "5 min",
+      "image": "assets/watermarked_img_9480269819384230893.webp",
+      "videoUrl": "",
+      "title": "Gouvernance locale et budgets participatifs communaux",
+      "excerpt": "Analyse des mécanismes de transparence budgétaire et de participation citoyenne.",
+      "body": [
+        "La restitution publique des budgets communaux renforce la confiance entre élus locaux et citoyens."
+      ]
+    },
+    "position": 6,
+    "status": "published"
+  },
+  {
+    "kind": "jobs",
+    "slug": "j1",
+    "payload": {
+      "id": "j1",
+      "title": "Chargé(e) de suivi-évaluation & données terrain",
+      "org": "ONG Développement Local (Modèle)",
+      "region": "Dakar",
+      "theme": "Gouvernance locale",
+      "contract": "CDD",
+      "deadline": "À définir"
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "jobs",
+    "slug": "j2",
+    "payload": {
+      "id": "j2",
+      "title": "Spécialiste agroécologie & économie sociale",
+      "org": "Programme Rural (Modèle)",
+      "region": "Saint-Louis",
+      "theme": "Agriculture & Économie sociale",
+      "contract": "Consultant",
+      "deadline": "À définir"
+    },
+    "position": 1,
+    "status": "published"
+  },
+  {
+    "kind": "jobs",
+    "slug": "j3",
+    "payload": {
+      "id": "j3",
+      "title": "Coordonnateur(trice) santé communautaire",
+      "org": "Initiative Santé (Modèle)",
+      "region": "Sédhiou",
+      "theme": "Santé",
+      "contract": "CDD",
+      "deadline": "À définir"
+    },
+    "position": 2,
+    "status": "published"
+  },
+  {
+    "kind": "jobs",
+    "slug": "j4",
+    "payload": {
+      "id": "j4",
+      "title": "Consultant(e) accès à l'eau & résilience",
+      "org": "Réseau Hydraulique (Modèle)",
+      "region": "Kaffrine",
+      "theme": "Accès à l'eau",
+      "contract": "Consultant",
+      "deadline": "À définir"
+    },
+    "position": 3,
+    "status": "published"
+  },
+  {
+    "kind": "jobs",
+    "slug": "j5",
+    "payload": {
+      "id": "j5",
+      "title": "Chargé(e) inclusion & droits humains",
+      "org": "Association Citoyenne (Modèle)",
+      "region": "Louga",
+      "theme": "Handicap",
+      "contract": "CDD",
+      "deadline": "À définir"
+    },
+    "position": 4,
+    "status": "published"
+  },
+  {
+    "kind": "jobs",
+    "slug": "j6",
+    "payload": {
+      "id": "j6",
+      "title": "Responsable tourisme durable & patrimoine",
+      "org": "Collectivité & Culture (Modèle)",
+      "region": "Fatick",
+      "theme": "Tourisme & Culture",
+      "contract": "Stage",
+      "deadline": "À définir"
+    },
+    "position": 5,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "dakar",
+    "payload": {
+      "id": "dakar",
+      "name": "Dakar",
+      "lat": 14.6726,
+      "lng": -17.432,
+      "caseStudy": "Budgets participatifs communaux digitalisés permettant aux citoyens de suivre et prioriser les investissements locaux.",
+      "orgs": [
+        {
+          "id": "dakar-pndl",
+          "name": "PNDL",
+          "theme": "Gouvernance locale",
+          "ongoing": 14,
+          "done": 22,
+          "prep": 5,
+          "analysis": "Appui institutionnel et financement de projets communaux prioritaires dans les collectivités métropolitaines.",
+          "beneficiaries": "Collectivités territoriales, comités de quartier et citoyens urbains.",
+          "impacts": "Renforcement de la redevabilité locale et participation citoyenne aux choix budgétaires.",
+          "challenges": "Forte pression démographique et coordination multi-acteurs en zone urbaine."
+        },
+        {
+          "id": "dakar-plan",
+          "name": "Plan International Sénégal",
+          "theme": "Éducation et Formation",
+          "ongoing": 12,
+          "done": 16,
+          "prep": 4,
+          "analysis": "Bureau national à Cité Keur Gorgui ; programmes éducatifs, leadership des jeunes et égalité de genre.",
+          "beneficiaries": "Jeunes urbains, adolescentes et écoles inclusives.",
+          "impacts": "Accompagnement du leadership juvénile et de la protection de l'enfance.",
+          "challenges": "Inégalités d'accès à la formation professionnelle qualifiante."
+        },
+        {
+          "id": "dakar-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Handicap",
+          "ongoing": 8,
+          "done": 10,
+          "prep": 3,
+          "analysis": "Interventions de solidarité urbaine, inclusion sociale et appui sanitaire aux personnes vulnérables.",
+          "beneficiaries": "Personnes en situation de handicap et ménages précaires.",
+          "impacts": "Meilleur accès aux services sociaux de base et insertion communautaire.",
+          "challenges": "Accessibilité limitée des infrastructures publiques."
+        }
+      ]
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "thies",
+    "payload": {
+      "id": "thies",
+      "name": "Thiès",
+      "lat": 14.7916,
+      "lng": -16.9249,
+      "caseStudy": "Réseaux de centres de formation professionnelle inclusifs articulés avec les filières artisanales et agricoles locales.",
+      "orgs": [
+        {
+          "id": "thies-plan",
+          "name": "Plan International Sénégal",
+          "theme": "Éducation et Formation",
+          "ongoing": 16,
+          "done": 21,
+          "prep": 4,
+          "analysis": "Bureau régional actif sur l'éducation inclusive et l'insertion socio-professionnelle des jeunes.",
+          "beneficiaries": "Élèves, jeunes en apprentissage et filles scolarisées.",
+          "impacts": "Développement de parcours qualifiants adaptés au tissu économique local.",
+          "challenges": "Décrochage scolaire et adéquation formation-emploi."
+        },
+        {
+          "id": "thies-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Agriculture & Économie sociale",
+          "ongoing": 12,
+          "done": 18,
+          "prep": 3,
+          "analysis": "Antenne appuyant la sécurité alimentaire, les filières maraîchères et la résilience côtière.",
+          "beneficiaries": "Femmes entrepreneures, maraîchers et pêcheurs artisanaux.",
+          "impacts": "Consolidation de coopératives locales et circuits courts.",
+          "challenges": "Érosion côtière (Petite Côte) et stress hydrique."
+        }
+      ]
+    },
+    "position": 1,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "saint-louis",
+    "payload": {
+      "id": "saint-louis",
+      "name": "Saint-Louis",
+      "lat": 16.0333,
+      "lng": -16.5,
+      "caseStudy": "Périmètres irrigués collectifs et sensibilisation communautaire à l'adaptation côtière dans le delta.",
+      "orgs": [
+        {
+          "id": "sl-pndl",
+          "name": "PNDL",
+          "theme": "Agriculture & Économie sociale",
+          "ongoing": 14,
+          "done": 19,
+          "prep": 4,
+          "analysis": "Investissements locaux dans les aménagements hydro-agricoles et infrastructures productives.",
+          "beneficiaries": "Producteurs rizicoles et groupements villageois.",
+          "impacts": "Renforcement des capacités de production et d'équipement rural.",
+          "challenges": "Salinisation des sols et variation des crues."
+        },
+        {
+          "id": "sl-tourisme",
+          "name": "Collectif Patrimoine & Culture",
+          "theme": "Tourisme et culture",
+          "ongoing": 3,
+          "done": 6,
+          "prep": 1,
+          "analysis": "Suivi de l'impact du tourisme culturel et préservation du patrimoine.",
+          "beneficiaries": "Acteurs culturels, artisans et jeunes guides.",
+          "impacts": "Dynamisation de l'économie créative locale.",
+          "challenges": "Érosion côtière menaçant les sites historiques."
+        },
+        {
+          "id": "sl-plan",
+          "name": "Plan International Sénégal",
+          "theme": "Genre",
+          "ongoing": 10,
+          "done": 14,
+          "prep": 3,
+          "analysis": "Bureau régional ciblant la résilience communautaire et l'autonomisation des jeunes femmes.",
+          "beneficiaries": "Jeunes femmes, pêcheurs artisanaux et communautés côtières.",
+          "impacts": "Participation accrue des femmes aux instances locales de décision.",
+          "challenges": "Érosion côtière sévère et chocs climatiques."
+        }
+      ]
+    },
+    "position": 2,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "ziguinchor",
+    "payload": {
+      "id": "ziguinchor",
+      "name": "Ziguinchor",
+      "lat": 12.5861,
+      "lng": -16.2707,
+      "caseStudy": "Coopératives féminines de maraîchage équipées en pompage solaire pour sécuriser la production de contre-saison.",
+      "orgs": [
+        {
+          "id": "zig-pndl",
+          "name": "PNDL (Programme Pdc)",
+          "theme": "Agriculture & Économie sociale",
+          "ongoing": 18,
+          "done": 34,
+          "prep": 5,
+          "analysis": "Volet Ziguinchor du portefeuille consolidé Pdc (249 projets en Casamance avec Kolda et Sédhiou).",
+          "beneficiaries": "Groupements féminins maraîchers et ménages agricoles.",
+          "impacts": "Désenclavement rural, équipements de transformation et revenus agricoles consolidés.",
+          "challenges": "Valorisation post-récolte et accès aux marchés."
+        },
+        {
+          "id": "zig-conflits",
+          "name": "Observatoire Cohésion Sud",
+          "theme": "Conflits et post-conflit",
+          "ongoing": 3,
+          "done": 5,
+          "prep": 2,
+          "analysis": "Suivi des répercussions socio-économiques locales et médiation communautaire.",
+          "beneficiaries": "Communautés affectées, jeunes et comités de paix.",
+          "impacts": "Appui au dialogue inclusif et au relèvement local.",
+          "challenges": "Reconstruction durable des moyens de subsistance."
+        },
+        {
+          "id": "zig-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Droits humains",
+          "ongoing": 13,
+          "done": 24,
+          "prep": 3,
+          "analysis": "Programmes de cohésion sociale, paix communautaire et résilience écologique des mangroves.",
+          "beneficiaries": "Jeunes ruraux, comités de paix et populations locales.",
+          "impacts": "Renforcement du dialogue communautaire et de la protection des écosystèmes.",
+          "challenges": "Préservation durable des zones de mangrove."
+        }
+      ]
+    },
+    "position": 3,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "kolda",
+    "payload": {
+      "id": "kolda",
+      "name": "Kolda",
+      "lat": 12.8958,
+      "lng": -14.9408,
+      "caseStudy": "Mentorat scolaire et cantines approvisionnées localement pour favoriser le maintien des filles au secondaire.",
+      "orgs": [
+        {
+          "id": "kolda-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Genre",
+          "ongoing": 15,
+          "done": 27,
+          "prep": 4,
+          "analysis": "Actions ciblées sur l'autonomisation économique des femmes rurales et la nutrition scolaire.",
+          "beneficiaries": "Femmes rurales et jeunes filles scolarisées.",
+          "impacts": "Meilleur taux de rétention scolaire et renforcement du leadership féminin.",
+          "challenges": "Maintien des filles au secondaire et accès aux soins maternels."
+        },
+        {
+          "id": "kolda-conflits",
+          "name": "Réseau Paix & Territoires",
+          "theme": "Conflits et post-conflit",
+          "ongoing": 2,
+          "done": 4,
+          "prep": 1,
+          "analysis": "Prévention des tensions foncières et pastorales locales.",
+          "beneficiaries": "Éleveurs, agriculteurs et médiateurs locaux.",
+          "impacts": "Mécanismes locaux de conciliation renforcés.",
+          "challenges": "Pression sur les ressources naturelles."
+        },
+        {
+          "id": "kolda-pndl",
+          "name": "PNDL (Programme Pdc)",
+          "theme": "Gouvernance locale",
+          "ongoing": 14,
+          "done": 28,
+          "prep": 4,
+          "analysis": "Portefeuille Pdc Haute-Casamance appuyant les collectivités territoriales et les infrastructures.",
+          "beneficiaries": "Communes rurales et exploitants familiaux.",
+          "impacts": "Renforcement des services publics de proximité.",
+          "challenges": "Praticabilité des pistes rurales en hivernage."
+        }
+      ]
+    },
+    "position": 4,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "sedhiou",
+    "payload": {
+      "id": "sedhiou",
+      "name": "Sédhiou",
+      "lat": 12.7081,
+      "lng": -15.5569,
+      "caseStudy": "Relais communautaires de santé formés en langues locales pour renforcer le suivi maternel et infantile.",
+      "orgs": [
+        {
+          "id": "sed-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Santé",
+          "ongoing": 13,
+          "done": 25,
+          "prep": 3,
+          "analysis": "Appui aux relais de santé communautaire et à la prévention maternelle et infantile.",
+          "beneficiaries": "Mères, enfants de moins de 5 ans et relais communautaires.",
+          "impacts": "Suivi prénatal de proximité et sensibilisation en langues locales.",
+          "challenges": "Éloignement de certains postes de santé."
+        },
+        {
+          "id": "sed-pndl",
+          "name": "PNDL (Programme Pdc)",
+          "theme": "Éducation et Formation",
+          "ongoing": 12,
+          "done": 26,
+          "prep": 4,
+          "analysis": "Portefeuille Pdc Moyenne-Casamance centré sur les services sociaux de base.",
+          "beneficiaries": "Élèves, ménages et communes rurales.",
+          "impacts": "Réhabilitation d'infrastructures scolaires et accès à l'eau potable.",
+          "challenges": "Enclavement de plusieurs communes rurales."
+        }
+      ]
+    },
+    "position": 5,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "kaolack",
+    "payload": {
+      "id": "kaolack",
+      "name": "Kaolack",
+      "lat": 14.1389,
+      "lng": -16.0764,
+      "caseStudy": "Mutuelles villageoises d'épargne et de crédit appuyant la transformation locale des céréales et produits agricoles.",
+      "orgs": [
+        {
+          "id": "kao-plan",
+          "name": "Plan International Sénégal",
+          "theme": "Droits humains",
+          "ongoing": 11,
+          "done": 16,
+          "prep": 3,
+          "analysis": "Bureau régional dédié à la protection de l'enfance et à la participation des jeunes.",
+          "beneficiaries": "Enfants, adolescents et familles vulnérables.",
+          "impacts": "Sensibilisation communautaire et protection juridique renforcée.",
+          "challenges": "Vulnérabilité socio-économique des ménages."
+        },
+        {
+          "id": "kao-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Agriculture & Économie sociale",
+          "ongoing": 11,
+          "done": 15,
+          "prep": 4,
+          "analysis": "Réseau local d'économie sociale et solidaire dans le bassin arachidier.",
+          "beneficiaries": "Productrices agricoles et mutuelles villageoises.",
+          "impacts": "Création de valeur ajoutée locale sur les céréales.",
+          "challenges": "Salinisation des terres et variabilité pluviométrique."
+        }
+      ]
+    },
+    "position": 6,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "fatick",
+    "payload": {
+      "id": "fatick",
+      "name": "Fatick",
+      "lat": 14.3393,
+      "lng": -16.4104,
+      "caseStudy": "Gouvernance participative des aires marines et reboisement communautaire de mangroves dans le Sine-Saloum.",
+      "orgs": [
+        {
+          "id": "fat-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Genre",
+          "ongoing": 10,
+          "done": 16,
+          "prep": 2,
+          "analysis": "Appui aux groupements féminins de transformation halieutique et agricole.",
+          "beneficiaries": "Femmes transformatrices et communautés insulaires.",
+          "impacts": "Amélioration de la conservation et de la commercialisation des produits.",
+          "challenges": "Avancée des eaux salées sur les terres cultivables."
+        },
+        {
+          "id": "fat-tourisme",
+          "name": "Alliance Écotourisme Saloum",
+          "theme": "Tourisme et culture",
+          "ongoing": 4,
+          "done": 5,
+          "prep": 2,
+          "analysis": "Valorisation culturelle et écotouristique du Sine-Saloum.",
+          "beneficiaries": "Artisans, guides locaux et campements villageois.",
+          "impacts": "Revenus touristiques locaux mieux répartis.",
+          "challenges": "Saisonnalité et préservation du patrimoine naturel."
+        },
+        {
+          "id": "fat-pndl",
+          "name": "PNDL",
+          "theme": "Gouvernance locale",
+          "ongoing": 8,
+          "done": 13,
+          "prep": 3,
+          "analysis": "Soutien à la gouvernance participative des collectivités du Sine-Saloum.",
+          "beneficiaries": "Pêcheurs, élus locaux et associations de jeunesse.",
+          "impacts": "Meilleure gestion concertée des ressources côtières.",
+          "challenges": "Vulnérabilité climatique des îles."
+        }
+      ]
+    },
+    "position": 7,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "kaffrine",
+    "payload": {
+      "id": "kaffrine",
+      "name": "Kaffrine",
+      "lat": 14.1033,
+      "lng": -15.5461,
+      "caseStudy": "Banques de céréales autogérées et pratiques agroécologiques pour amortir la variabilité pluviométrique.",
+      "orgs": [
+        {
+          "id": "kaf-pndl",
+          "name": "PNDL",
+          "theme": "Agriculture & Économie sociale",
+          "ongoing": 10,
+          "done": 12,
+          "prep": 3,
+          "analysis": "Infrastructures rurales de proximité pour la sécurité alimentaire.",
+          "beneficiaries": "Exploitations familiales et comités villageois.",
+          "impacts": "Stockage céréalier sécurisé pendant la période de soudure.",
+          "challenges": "Stress hydrique en saison sèche."
+        },
+        {
+          "id": "kaf-eau",
+          "name": "Collectif Hydraulique Rurale",
+          "theme": "Accès à l'eau",
+          "ongoing": 5,
+          "done": 7,
+          "prep": 2,
+          "analysis": "Forages solaires et comités de gestion de l'eau.",
+          "beneficiaries": "Ménages ruraux, écoles et éleveurs.",
+          "impacts": "Accès sécurisé à l'eau potable en saison sèche.",
+          "challenges": "Stress hydrique et maintenance des réseaux."
+        },
+        {
+          "id": "kaf-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Santé",
+          "ongoing": 6,
+          "done": 9,
+          "prep": 2,
+          "analysis": "Sensibilisation à la nutrition infantile et accès à l'eau saine.",
+          "beneficiaries": "Mères, enfants et éleveurs ruraux.",
+          "impacts": "Prévention nutritionnelle communautaire renforcée.",
+          "challenges": "Accès limité au crédit et à l'hydraulique rurale."
+        }
+      ]
+    },
+    "position": 8,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "diourbel",
+    "payload": {
+      "id": "diourbel",
+      "name": "Diourbel",
+      "lat": 14.655,
+      "lng": -16.2314,
+      "caseStudy": "Salles de classe équipées et comités de gestion scolaire associant parents et collectivités locales.",
+      "orgs": [
+        {
+          "id": "dio-pndl",
+          "name": "PNDL",
+          "theme": "Éducation et Formation",
+          "ongoing": 12,
+          "done": 16,
+          "prep": 3,
+          "analysis": "Renforcement des capacités d'accueil scolaire et équipements sociaux.",
+          "beneficiaries": "Élèves du primaire et secondaire, parents d'élèves.",
+          "impacts": "Amélioration des conditions d'apprentissage.",
+          "challenges": "Forte densité démographique et pression scolaire."
+        },
+        {
+          "id": "dio-plan",
+          "name": "Plan International Sénégal",
+          "theme": "Genre",
+          "ongoing": 9,
+          "done": 12,
+          "prep": 2,
+          "analysis": "Actions éducatives inclusives et sensibilisation communautaire.",
+          "beneficiaries": "Jeunes filles et associations locales.",
+          "impacts": "Dialogue accru sur la scolarisation et l'équité.",
+          "challenges": "Assainissement urbain et insertion des jeunes."
+        }
+      ]
+    },
+    "position": 9,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "louga",
+    "payload": {
+      "id": "louga",
+      "name": "Louga",
+      "lat": 15.6167,
+      "lng": -16.2167,
+      "caseStudy": "Parcours d'apprentissage inclusifs et aménagements d'accessibilité pour les jeunes en situation de handicap.",
+      "orgs": [
+        {
+          "id": "lou-plan",
+          "name": "Plan International Sénégal",
+          "theme": "Handicap",
+          "ongoing": 11,
+          "done": 14,
+          "prep": 3,
+          "analysis": "Bureau régional dédié à l'inclusion sociale et à l'éducation de qualité.",
+          "beneficiaries": "Personnes en situation de handicap et jeunes.",
+          "impacts": "Aménagements inclusifs et sensibilisation communautaire.",
+          "challenges": "Insertion professionnelle et accessibilité rurale."
+        },
+        {
+          "id": "lou-pndl",
+          "name": "PNDL",
+          "theme": "Agriculture & Économie sociale",
+          "ongoing": 8,
+          "done": 11,
+          "prep": 2,
+          "analysis": "Projets de résilience agro-pastorale dans le corridor du Ferlo.",
+          "beneficiaries": "Communautés agro-pastorales.",
+          "impacts": "Appui aux points d'eau et filières locales.",
+          "challenges": "Désertification et accès à l'eau."
+        }
+      ]
+    },
+    "position": 10,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "matam",
+    "payload": {
+      "id": "matam",
+      "name": "Matam",
+      "lat": 15.6167,
+      "lng": -13.3333,
+      "caseStudy": "Postes de santé communautaires appuyés par le solaire pour fiabiliser la chaîne du froid vaccinale.",
+      "orgs": [
+        {
+          "id": "mat-pndl",
+          "name": "PNDL",
+          "theme": "Santé",
+          "ongoing": 10,
+          "done": 14,
+          "prep": 3,
+          "analysis": "Investissements dans les équipements sanitaires solaires et hydrauliques.",
+          "beneficiaries": "Femmes enceintes, nourrissons et ménages ruraux.",
+          "impacts": "Continuité de la chaîne du froid vaccinale.",
+          "challenges": "Fortes chaleurs saisonnières et enclavement."
+        },
+        {
+          "id": "mat-eau",
+          "name": "Initiative Eau & Vallée",
+          "theme": "Accès à l'eau",
+          "ongoing": 4,
+          "done": 6,
+          "prep": 2,
+          "analysis": "Adduction d'eau villageoise et assainissement communautaire.",
+          "beneficiaries": "Villages riverains et femmes.",
+          "impacts": "Réduction du temps de corvée d'eau.",
+          "challenges": "Fortes chaleurs et coût de pompage."
+        },
+        {
+          "id": "mat-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Agriculture & Économie sociale",
+          "ongoing": 7,
+          "done": 10,
+          "prep": 2,
+          "analysis": "Soutien aux périmètres irrigués villageois et jeunes ruraux.",
+          "beneficiaries": "Groupements irrigants et familles rurales.",
+          "impacts": "Diversification des revenus agricoles locaux.",
+          "challenges": "Migration économique des jeunes."
+        }
+      ]
+    },
+    "position": 11,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "tambacounda",
+    "payload": {
+      "id": "tambacounda",
+      "name": "Tambacounda",
+      "lat": 13.7689,
+      "lng": -13.6672,
+      "caseStudy": "Électrification rurale décentralisée (PNDL) soutenant l'étude en soirée et les activités économiques locales.",
+      "orgs": [
+        {
+          "id": "tam-pndl",
+          "name": "PNDL",
+          "theme": "Gouvernance locale",
+          "ongoing": 14,
+          "done": 19,
+          "prep": 4,
+          "analysis": "Projets d'électrification rurale et d'infrastructures communales dans l'Est.",
+          "beneficiaries": "Populations rurales isolées et conseils municipaux.",
+          "impacts": "Accès élargi à l'électricité rurale et aux équipements collectifs.",
+          "challenges": "Vaste étendue territoriale et maintenance des réseaux."
+        },
+        {
+          "id": "tam-caritas",
+          "name": "Caritas Sénégal",
+          "theme": "Éducation et Formation",
+          "ongoing": 9,
+          "done": 13,
+          "prep": 2,
+          "analysis": "Accompagnement éducatif et prévention des risques environnementaux.",
+          "beneficiaries": "Élèves et jeunes ruraux.",
+          "impacts": "Scolarisation soutenue en zones éloignées.",
+          "challenges": "Feux de brousse et accès aux services de santé."
+        }
+      ]
+    },
+    "position": 12,
+    "status": "published"
+  },
+  {
+    "kind": "regions",
+    "slug": "kedougou",
+    "payload": {
+      "id": "kedougou",
+      "name": "Kédougou",
+      "lat": 12.5556,
+      "lng": -12.1807,
+      "caseStudy": "Cliniques juridiques mobiles et audiences foraines rapprochant l'état civil des communes rurales enclavées.",
+      "orgs": [
+        {
+          "id": "ked-plan",
+          "name": "Plan International Sénégal",
+          "theme": "Droits humains",
+          "ongoing": 9,
+          "done": 11,
+          "prep": 3,
+          "analysis": "Bureau régional dédié à la protection de l'enfance et à l'état civil.",
+          "beneficiaries": "Enfants, jeunes et familles rurales en zone minière.",
+          "impacts": "Accès facilité aux actes de naissance et au dialogue communautaire.",
+          "challenges": "Impact environnemental de l'orpaillage et enclavement."
+        },
+        {
+          "id": "ked-pndl",
+          "name": "PNDL",
+          "theme": "Handicap",
+          "ongoing": 6,
+          "done": 8,
+          "prep": 2,
+          "analysis": "Appui aux infrastructures inclusives et services sociaux décentralisés.",
+          "beneficiaries": "Personnes vulnérables et comités locaux.",
+          "impacts": "Amélioration de l'accès aux services de proximité.",
+          "challenges": "Relief montagneux limitant la mobilité."
+        }
+      ]
+    },
+    "position": 13,
+    "status": "published"
+  },
+  {
+    "kind": "social",
+    "slug": "soc-1",
+    "payload": {
+      "id": "soc-1",
+      "type": "TikTok",
+      "icon": "video",
+      "title": "TikTok Mediapopuli — Reportage terrain & développement local",
+      "url": "https://www.facebook.com/share/v/1A2N9XRL4Q/",
+      "image": "assets/watermarked_img_2092023143138876546.webp"
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "social",
+    "slug": "soc-2",
+    "payload": {
+      "id": "soc-2",
+      "type": "Facebook et Instagram",
+      "icon": "facebook",
+      "title": "Facebook & Instagram Mediapopuli — Production audiovisuelle",
+      "url": "https://www.facebook.com/share/v/154Ss7Jhytk/",
+      "image": "assets/watermarked_img_732413173860198343.webp"
+    },
+    "position": 1,
+    "status": "published"
+  },
+  {
+    "kind": "social",
+    "slug": "soc-3",
+    "payload": {
+      "id": "soc-3",
+      "type": "Chaîne YouTube",
+      "icon": "youtube",
+      "title": "Chaîne YouTube Mediapopuli — Enquête de terrain au Sénégal",
+      "url": "https://youtu.be/FoQDtAmiMmM?feature=shared",
+      "image": "assets/watermarked_img_9480269819384230893.webp"
+    },
+    "position": 2,
+    "status": "published"
+  },
+  {
+    "kind": "tweets",
+    "slug": "tweets-1",
+    "payload": {
+      "text": "Nouveau reportage en Casamance sur l'irrigation solaire et les coopératives féminines.",
+      "date": "Il y a 2 h",
+      "url": "https://www.facebook.com/share/v/1A2N9XRL4Q/",
+      "image": "assets/watermarked_img_732413173860198343.webp"
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "tweets",
+    "slug": "tweets-2",
+    "payload": {
+      "text": "Santé communautaire : nos équipes à la rencontre des relais ruraux au nord du Sénégal.",
+      "date": "Hier",
+      "url": "https://www.facebook.com/share/v/154Ss7Jhytk/",
+      "image": "assets/watermarked_img_2092023143138876546.webp"
+    },
+    "position": 1,
+    "status": "published"
+  },
+  {
+    "kind": "tweets",
+    "slug": "tweets-3",
+    "payload": {
+      "text": "Éducation & Formation : comment les centres locaux favorisent l'insertion des jeunes.",
+      "date": "Il y a 2 j",
+      "url": "https://youtu.be/FoQDtAmiMmM?feature=shared",
+      "image": "assets/watermarked_img_1768430805900277614.webp"
+    },
+    "position": 2,
+    "status": "published"
+  },
+  {
+    "kind": "radio",
+    "slug": "radio-1",
+    "payload": {
+      "title": "Sénégal — Voix du Développement Local",
+      "audioUrl": ""
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "radio",
+    "slug": "radio-2",
+    "payload": {
+      "title": "Casamance — Agriculture & Économie Sociale",
+      "audioUrl": ""
+    },
+    "position": 1,
+    "status": "published"
+  },
+  {
+    "kind": "radio",
+    "slug": "radio-3",
+    "payload": {
+      "title": "Santé, Éducation & Gouvernance Locale",
+      "audioUrl": ""
+    },
+    "position": 2,
+    "status": "published"
+  },
+  {
+    "kind": "campaigns",
+    "slug": "campaigns-1",
+    "payload": {
+      "org": "Programme Agroécologie & Femmes Rurales",
+      "title": "Résilience climatique et économie sociale dans les territoires du Sénégal",
+      "url": "#production",
+      "image": "assets/watermarked_img_732413173860198343.webp"
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "campaigns",
+    "slug": "campaigns-2",
+    "payload": {
+      "org": "Initiative Éducation & Formation",
+      "title": "Insertion des jeunes et maintien scolaire dans les régions du Sénégal",
+      "url": "#reportages",
+      "image": "assets/watermarked_img_1768430805900277614.webp"
+    },
+    "position": 1,
+    "status": "published"
+  },
+  {
+    "kind": "rates",
+    "slug": "production",
+    "payload": {
+      "title": "Barème de production",
+      "base": 800,
+      "written": 350,
+      "av": 500,
+      "pack": 650,
+      "langExtra": 350
+    },
+    "position": 0,
+    "status": "published"
+  },
+  {
+    "kind": "settings",
+    "slug": "website",
+    "payload": {
+      "title": "Paramètres du site",
+      "heroTitle": "Reportages audiovisuels & écrits ancrés dans les réalités locales du Sénégal.",
+      "heroDescription": "Mediapopuli produit des contenus éditoriaux pour les institutions de développement international, les ONG et les organismes étatiques, en intégrant les données socio-économiques, environnementales, sanitaires, éducatives, démographiques, agricoles et de politique & gouvernance locale.",
+      "heroVideo": "https://www.youtube.com/embed/FoQDtAmiMmM?autoplay=1&rel=0",
+      "facebook": "https://www.facebook.com/share/v/1A2N9XRL4Q/",
+      "instagram": "https://instagram.com",
+      "twitter": "https://twitter.com",
+      "youtube": "https://youtu.be/FoQDtAmiMmM?feature=shared",
+      "contactEmail": "redactionmediapopuli@gmail.com",
+      "mapUpdated": "À confirmer"
+    },
+    "position": 0,
+    "status": "published"
+  }
+]

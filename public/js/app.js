@@ -1,3 +1,9 @@
+// Protection des contenus pilotés depuis le CRM.
+function mpEscape(value) { return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function mpSafeUrl(value) { const v=String(value??''); return (/^https:\/\/[^\s"'<>]+$/i.test(v)||/^\/?assets\/[a-zA-Z0-9._/-]+$/.test(v)||/^#[a-zA-Z0-9/_-]+$/.test(v))?v:''; }
+function mpAttr(value) { return mpEscape(mpSafeUrl(value)); }
+let mpApplicationsEnabled=false;
+let mpContactsEnabled=false;
 const DEFAULT_REPORTS = [
   {
     id: 'mp-1',
@@ -301,11 +307,13 @@ document.querySelectorAll('.lang-btn').forEach(btn => {
 // Ad Banner
 function renderAdBanner() {
   const item = state.adCampaigns[state.adIdx];
+  document.getElementById('banniere').classList.toggle('hidden',!item);
+  if (!item) return;
   document.getElementById('ad-org').textContent = item.org;
   document.getElementById('ad-title').textContent = item.title;
-  document.getElementById('ad-img').src = item.image;
+  document.getElementById('ad-img').src = mpSafeUrl(item.image);
   const link = document.getElementById('ad-cta-link');
-  link.href = item.url;
+  link.href = mpSafeUrl(item.url)||'#production';
   if (item.url.startsWith('http')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
   else { link.removeAttribute('target'); }
 
@@ -319,6 +327,7 @@ function renderAdBanner() {
 }
 
 setInterval(() => {
+  if(!state.adCampaigns.length)return;
   state.adIdx = (state.adIdx + 1) % state.adCampaigns.length;
   renderAdBanner();
 }, 6000);
@@ -438,20 +447,20 @@ function renderReports() {
       <article class="bg-white rounded-2xl border border-un-100 overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
         <div>
           <div class="relative">
-            <img src="${r.image}" alt="${r.title}" loading="lazy" decoding="async" class="w-full h-44 object-cover" />
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-un-900 text-[11px] font-semibold shadow-sm">${r.theme}</span>
+            <img src="${mpAttr(r.image)}" alt="${mpEscape(r.title)}" loading="lazy" decoding="async" class="w-full h-44 object-cover" />
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-un-900 text-[11px] font-semibold shadow-sm">${mpEscape(r.theme)}</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full ${isAV ? 'bg-un-500 text-white' : 'bg-un-900/85 text-white'} text-[11px] font-semibold flex items-center gap-1">
-              <i data-lucide="${isAV ? 'video' : 'file-text'}" class="w-3 h-3"></i>${r.format}
+              <i data-lucide="${isAV ? 'video' : 'file-text'}" class="w-3 h-3"></i>${mpEscape(r.format)}
             </span>
           </div>
           <div class="p-5 space-y-2">
-            <div class="text-xs text-slate-500">${r.region} • ${r.readTime}</div>
-            <h3 class="font-editorial font-bold text-lg text-un-900 leading-snug">${r.title}</h3>
-            <p class="text-sm text-slate-600 line-clamp-2">${r.excerpt}</p>
+            <div class="text-xs text-slate-500">${mpEscape(r.region)} • ${mpEscape(r.readTime)}</div>
+            <h3 class="font-editorial font-bold text-lg text-un-900 leading-snug">${mpEscape(r.title)}</h3>
+            <p class="text-sm text-slate-600 line-clamp-2">${mpEscape(r.excerpt)}</p>
           </div>
         </div>
         <div class="px-5 pb-4 pt-2 border-t border-un-50 flex justify-end">
-          <a href="#/reportage/${encodeURIComponent(r.id)}" data-read-id="${r.id}" class="read-report-btn inline-flex items-center gap-1 text-xs font-semibold text-un-600 hover:text-un-800">
+          <a href="#/reportage/${encodeURIComponent(r.id)}" data-read-id="${mpEscape(r.id)}" class="read-report-btn inline-flex items-center gap-1 text-xs font-semibold text-un-600 hover:text-un-800">
             <span>${isAV ? ({fr:'Regarder / Lire',en:'Watch / Read',ar:'شاهد / اقرأ',es:'Ver / Leer'}[state.lang]) : ({fr:'Lire le reportage',en:'Read the report',ar:'اقرأ التقرير',es:'Leer el reportaje'}[state.lang])}</span>
             <i data-lucide="arrow-right" class="w-3.5 h-3.5" aria-hidden="true"></i>
           </a>
@@ -482,12 +491,12 @@ reportsTablet.addEventListener('change', resizeReportPagination);
 function renderSocialFeed() {
   const grid = document.getElementById('social-feed-grid');
   grid.innerHTML = state.socialPosts.map(p => `
-    <a href="${p.url}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-un-200 overflow-hidden hover:shadow-md transition-all flex flex-col justify-between">
+    <a href="${mpAttr(p.url)}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-un-200 overflow-hidden hover:shadow-md transition-all flex flex-col justify-between">
       <div>
         <div class="relative">
-          <img src="${p.image}" alt="${p.title}" loading="lazy" decoding="async" class="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+          <img src="${mpAttr(p.image)}" alt="${mpEscape(p.title)}" loading="lazy" decoding="async" class="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-un-500 text-white text-[11px] font-semibold flex items-center gap-1 shadow">
-            <i data-lucide="${p.icon || 'facebook'}" class="w-3 h-3"></i>${p.type}
+            <i data-lucide="${mpEscape(p.icon || 'facebook')}" class="w-3 h-3"></i>${mpEscape(p.type)}
           </span>
           <span class="absolute inset-0 flex items-center justify-center">
             <span class="w-12 h-12 rounded-full bg-un-900/75 text-white flex items-center justify-center group-hover:bg-un-500 transition-colors">
@@ -496,7 +505,7 @@ function renderSocialFeed() {
           </span>
         </div>
         <div class="p-4">
-          <h3 class="font-semibold text-un-900 text-sm sm:text-base leading-snug group-hover:text-un-600 transition-colors">${p.title}</h3>
+          <h3 class="font-semibold text-un-900 text-sm sm:text-base leading-snug group-hover:text-un-600 transition-colors">${mpEscape(p.title)}</h3>
         </div>
       </div>
       <div class="px-4 pb-4 flex items-center justify-between text-xs font-semibold text-un-600">
@@ -557,7 +566,7 @@ let customAudioEl = null;
 
 function renderRadioStations() {
   const sel = document.getElementById('radio-station');
-  sel.innerHTML = state.radioPrograms.map((p, idx) => `<option value="${idx}">${p.title}</option>`).join('');
+  sel.innerHTML = state.radioPrograms.map((p, idx) => `<option value="${idx}">${mpEscape(p.title)}</option>`).join('');
 }
 
 function toggleRadioPopup(show) {
@@ -583,7 +592,7 @@ document.getElementById('radio-play-btn').addEventListener('click', async () => 
   if (radioPlaying) { stopRadio(); return; }
   const prog = state.radioPrograms[Number(document.getElementById('radio-station').value) || 0];
   if (!prog?.audioUrl) { showToast(mpText('radioUnavailable')); return; }
-  const audio = new Audio(prog.audioUrl);
+  const audio = new Audio(mpSafeUrl(prog.audioUrl));
   customAudioEl = audio;
   try {
     await audio.play();
@@ -706,19 +715,19 @@ state.tweets = [
 function renderTweets() {
   const box = document.getElementById('twitter-feed-list');
   box.innerHTML = state.tweets.slice(0, 3).map(t => `
-    <a href="${t.url}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-un-100 overflow-hidden hover:border-un-400 hover:shadow-sm transition-all flex flex-col justify-between">
+    <a href="${mpAttr(t.url)}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-un-100 overflow-hidden hover:border-un-400 hover:shadow-sm transition-all flex flex-col justify-between">
       <div>
         <div class="relative overflow-hidden">
-          <img src="${t.image}" alt="Tweet Mediapopuli" loading="lazy" decoding="async" class="w-full h-36 object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+          <img src="${mpAttr(t.image)}" alt="Tweet Mediapopuli" loading="lazy" decoding="async" class="w-full h-36 object-cover group-hover:scale-[1.03] transition-transform duration-300" />
           <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/95 text-un-500 flex items-center justify-center shadow-sm">
             <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
           </span>
         </div>
-        <p class="p-3 text-xs text-slate-700 leading-relaxed line-clamp-3">${t.text}</p>
+        <p class="p-3 text-xs text-slate-700 leading-relaxed line-clamp-3">${mpEscape(t.text)}</p>
       </div>
       <div class="px-3 pb-3 flex items-center justify-between text-[10px] font-semibold text-un-600">
         <span>@mediapopuli</span>
-        <span>${t.date}</span>
+        <span>${mpEscape(t.date)}</span>
       </div>
     </a>
   `).join('');
@@ -1174,7 +1183,7 @@ function renderOrgTabs(reg, matchingOrgs) {
     const meta = THEME_META[o.theme] || { icon: 'map-pin' };
     const tot = (Number(o.ongoing) || 0) + (Number(o.done) || 0) + (Number(o.prep) || 0);
     const active = selectedOrgId === o.id;
-    return `<button type="button" data-org-id="${o.id}" class="org-tab-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${active ? 'bg-un-500 text-white border-un-500' : 'bg-white text-un-900 border-un-200 hover:bg-un-50'}"><i data-lucide="${meta.icon}" class="w-3 h-3"></i><span>${o.name}</span><span class="opacity-75">(${tot})</span></button>`;
+    return `<button type="button" data-org-id="${mpEscape(o.id)}" class="org-tab-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${active ? 'bg-un-500 text-white border-un-500' : 'bg-white text-un-900 border-un-200 hover:bg-un-50'}"><i data-lucide="${meta.icon}" class="w-3 h-3"></i><span>${mpEscape(o.name)}</span><span class="opacity-75">(${tot})</span></button>`;
   }).join('');
   box.innerHTML = allBtn + orgBtns;
   box.querySelectorAll('.org-tab-btn').forEach(btn => {
@@ -1237,7 +1246,7 @@ function renderRegionPills() {
     const active = r.id === selectedRegionId;
     const mOrgs = getMatchingOrgs(r);
     const tot = mOrgs.reduce((a, o) => a + (Number(o.ongoing)||0) + (Number(o.done)||0) + (Number(o.prep)||0), 0);
-    return `<button type="button" data-reg-id="${r.id}" class="reg-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${active ? 'bg-un-500 text-white border-un-500' : 'bg-white text-un-900 border-un-200 hover:bg-un-50'}">${r.name} <span class="opacity-75">(${tot})</span></button>`;
+    return `<button type="button" data-reg-id="${mpEscape(r.id)}" class="reg-pill px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-colors ${active ? 'bg-un-500 text-white border-un-500' : 'bg-white text-un-900 border-un-200 hover:bg-un-50'}">${mpEscape(r.name)} <span class="opacity-75">(${tot})</span></button>`;
   }).join('');
   document.querySelectorAll('.reg-pill').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1292,7 +1301,7 @@ function renderMapMarkers() {
         iconAnchor: [22, 11]
       });
       const marker = L.marker([lat, lng], { icon }).addTo(senegalMap);
-      marker.bindTooltip(`<strong>${r.name} • ${org.name}</strong><br>${org.theme} (${tot})<br>En cours: ${ong} • Achevés: ${don} • Prép.: ${prep}`, { direction: 'top', offset: [0, -14] });
+      marker.bindTooltip(`<strong>${mpEscape(r.name)} • ${mpEscape(org.name)}</strong><br>${mpEscape(org.theme)} (${tot})<br>En cours: ${ong} • Achevés: ${don} • Prép.: ${prep}`, { direction: 'top', offset: [0, -14] });
       marker.on('click', () => {
         selectedOrgId = org.id;
         renderRegionDetail(r, true);
@@ -1523,7 +1532,7 @@ document.getElementById('open-db-dl-btn').addEventListener('click', () => openDo
 document.getElementById('close-db-dl-modal').addEventListener('click', () => {
   document.getElementById('db-dl-modal').classList.add('hidden');
 });
-document.getElementById('db-dl-form').addEventListener('submit', e => {
+document.getElementById('db-dl-form').addEventListener('submit', async e => {
   e.preventDefault();
   const firstName = document.getElementById('dl-firstname').value.trim();
   const lastName = document.getElementById('dl-lastname').value.trim();
@@ -1545,6 +1554,7 @@ document.getElementById('db-dl-form').addEventListener('submit', e => {
     scope = `${regName} • ${scopeTheme === 'all' ? 'Toutes' : scopeTheme}`;
   }
 
+  if(mpContactsEnabled&&!(await mpSendRequest('download',e.currentTarget,{firstName,lastName,email,interest,themes:checkedThemes.join(', '),scope})))return;
   if (downloadMode === 'pdf') {
     downloadCaseStudyPdf(scopeRegionId, scopeTheme);
     showToast(`PDF « Bonne pratique » (${scope}) téléchargé.`);
@@ -1581,15 +1591,15 @@ function renderJobs() {
     <article class="bg-un-50/40 rounded-2xl border border-un-100 p-4 flex flex-col justify-between gap-3 hover:border-un-500 transition-colors">
       <div class="space-y-2">
         <div class="flex items-center justify-between gap-2">
-          <span class="px-2 py-0.5 rounded-full bg-un-100 text-un-800 text-[10px] font-bold">${j.theme}</span>
-          <span class="text-[10px] font-bold uppercase text-un-600">${j.contract}</span>
+          <span class="px-2 py-0.5 rounded-full bg-un-100 text-un-800 text-[10px] font-bold">${mpEscape(j.theme)}</span>
+          <span class="text-[10px] font-bold uppercase text-un-600">${mpEscape(j.contract)}</span>
         </div>
-        <h3 class="font-bold text-un-900 text-sm leading-snug">${j.title}</h3>
-        <p class="text-xs text-slate-600">${j.org} • <strong>${j.region}</strong></p>
+        <h3 class="font-bold text-un-900 text-sm leading-snug">${mpEscape(j.title)}</h3>
+        <p class="text-xs text-slate-600">${mpEscape(j.org)} • <strong>${mpEscape(j.region)}</strong></p>
       </div>
       <div class="flex items-center justify-between gap-2 pt-2 border-t border-un-100">
-        <span class="text-[10px] text-slate-400">Échéance : ${j.deadline}</span>
-        <a href="#/emploi/${encodeURIComponent(j.id)}" data-job-apply="${j.id}" class="job-apply-trigger px-3 py-1.5 rounded-lg bg-un-500 hover:bg-un-600 text-white text-xs font-semibold transition-colors">${(I18N[state.lang] && I18N[state.lang].job_apply_btn) || 'Postuler'}</a>
+        <span class="text-[10px] text-slate-400">Échéance : ${mpEscape(j.deadline)}</span>
+        <a href="#/emploi/${encodeURIComponent(j.id)}" data-job-apply="${mpEscape(j.id)}" class="job-apply-trigger px-3 py-1.5 rounded-lg bg-un-500 hover:bg-un-600 text-white text-xs font-semibold transition-colors">${(I18N[state.lang] && I18N[state.lang].job_apply_btn) || 'Postuler'}</a>
       </div>
     </article>
   `).join('');
@@ -1626,9 +1636,37 @@ const MP_TEXT = {
   es: {form:'Vista previa: los datos no se envían ni se guardan. Utiliza solo datos ficticios.',payment:'El pago estará disponible al integrar el proveedor. No introduzcas datos bancarios.',submit:'Vista previa validada. No se ha enviado, cobrado ni guardado nada.',radioUnavailable:'Aún no hay una fuente de audio configurada para este programa.',search:'Buscar...',preview:'Vista previa'}
 };
 function mpText(k) { return (MP_TEXT[state.lang] || MP_TEXT.fr)[k] || MP_TEXT.fr[k]; }
-function previewSubmit(event) {
+function mpField(id){return document.getElementById(id)?.value?.trim()||'';}
+async function mpSendRequest(kind,form,payload){
+ const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;
+ try{
+ const res=await fetch('/api/public/requests',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,...payload,consent:form.querySelector('[name=mp-consent]')?.checked===true})});
+ const out=await res.json();if(!res.ok)throw Error(out.error||'Envoi impossible');
+ showToast('Demande reçue · Réf. '+out.reference);return true;
+ }catch(e){showToast(e.message||'Envoi impossible');return false;}finally{if(button)button.disabled=false;}
+}
+async function previewSubmit(event) {
   event.preventDefault();
-  showToast(mpText('submit'));
+  if(!mpContactsEnabled){showToast(mpText('submit'));return;}
+  const form=event.currentTarget;let kind,payload;
+  if(form.id==='brief-form'){kind='production';payload={organization:mpField('org-name'),email:mpField('org-email'),notes:mpField('org-notes'),theme:mpField('prod-theme'),region:mpField('prod-region'),format:mpField('prod-format'),days:mpField('prod-days'),languages:mpField('prod-langs')};}
+  else if(form.id==='ad-booking-form'){kind='advertising';payload={organization:mpField('ad-in-org'),email:mpField('mp-ad-email'),title:mpField('ad-in-title'),url:mpField('ad-in-url'),pack:mpField('ad-in-pack'),paymentPreference:mpField('ad-in-pay')};}
+  else if(form.id==='radio-question-form'){kind='radio_question';payload={message:mpField('radio-question-input')};}
+  else if(form.id==='donate-form'){kind='donation';payload={email:mpField('don-email'),amount:String(Number(mpField('don-custom'))||state.donAmount),paymentPreference:mpField('don-method')};}
+  if(kind&&await mpSendRequest(kind,form,payload)){form.reset();const modal=form.closest('[role=dialog]');if(modal)modal.classList.add('hidden');}
+}
+function mpEnableContacts(){
+  for(const id of ['brief-form','ad-booking-form','radio-question-form','donate-form','db-dl-form']){
+   const form=document.getElementById(id);if(!form)continue;
+   const note=form.querySelector('[data-preview-note=form]');if(note){note.removeAttribute('data-preview-note');note.textContent='Les informations sont transmises uniquement à l’équipe MediaPopuli pour traiter cette demande. Aucun paiement ni prélèvement n’est effectué.';}
+   const label=document.createElement('label');label.className='flex items-start gap-2 text-xs text-slate-600';if(id==='radio-question-form')label.classList.add('shrink-0');
+   const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.name='mp-consent';checkbox.required=true;checkbox.style.width='auto';label.append(checkbox,document.createTextNode(id==='radio-question-form'?'J’accepte la transmission.':'J’accepte la transmission de ces informations à MediaPopuli pour traiter ma demande.'));
+   const button=form.querySelector('button[type=submit]');if(button)button.before(label);else form.append(label);
+  }
+  const ad=document.getElementById('ad-booking-form'),email=document.createElement('input');email.id='mp-ad-email';email.type='email';email.required=true;email.maxLength=254;email.placeholder='E-mail de contact';email.className='w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm';document.getElementById('ad-in-org').after(email);
+  const file=document.getElementById('ad-in-img');file.disabled=true;file.closest('div').insertAdjacentText('beforeend',' Le visuel sera demandé par l’équipe commerciale.');
+  ad.querySelector('button[type=submit]').textContent='Envoyer la demande de campagne';
+  document.getElementById('donate-form').querySelector('button[type=submit]').textContent='Envoyer une intention de soutien';
 }
 const modalIds=['donate-modal','ad-modal','db-dl-modal','brief-modal'];
 let previousFocus = null;
@@ -1722,11 +1760,14 @@ function validateCV(){
 cvInput.addEventListener('change',()=>{hideJobFeedback();validateCV();});
 document.getElementById('ja-cv-remove').addEventListener('click',()=>{cvInput.value='';validateCV();hideJobFeedback();cvInput.focus();});
 jobForm.addEventListener('input',hideJobFeedback);
-jobForm.addEventListener('submit',event=>{
+jobForm.addEventListener('submit',async event=>{
   event.preventDefault();
   if(!validateCV() || !jobForm.checkValidity()) {jobForm.reportValidity();return;}
-  // No request, file read, transfer or persistence in the visual preview.
-  cvFeedback.textContent=mpDetailText('job_demo_ok');
+  if(mpApplicationsEnabled){
+    const submit=jobForm.querySelector('button[type=submit]');if(submit)submit.disabled=true;
+    try{const res=await fetch('/api/public/applications',{method:'POST',body:new FormData(jobForm)});const out=await res.json();if(!res.ok)throw Error(out.error||'Envoi impossible');cvFeedback.textContent='Candidature reçue. Référence : '+out.reference;jobForm.reset();validateCV();}
+    catch(e){cvFeedback.textContent=e.message||'Envoi impossible. Réessayez.';}finally{if(submit)submit.disabled=false;}
+  }else cvFeedback.textContent=mpDetailText('job_demo_ok');
   cvFeedback.classList.remove('hidden');
   cvFeedback.focus({preventScroll:true});
 });
@@ -1734,7 +1775,7 @@ function updateDetailLanguage(){
   // CV validation, title & persistent notices also follow the active interface language.
   if(!mpJobDetail.classList.contains('hidden')){
     validateCV();
-    if(!cvFeedback.classList.contains('hidden'))cvFeedback.textContent=mpDetailText('job_demo_ok');
+    if(!mpApplicationsEnabled&&!cvFeedback.classList.contains('hidden'))cvFeedback.textContent=mpDetailText('job_demo_ok');
   }
   document.querySelectorAll('.mp-breadcrumb').forEach(nav=>nav.setAttribute('aria-label',{fr:"Fil d'Ariane",en:'Breadcrumb',ar:'مسار التنقل',es:'Ruta de navegación'}[state.lang]||"Fil d'Ariane"));
 }
@@ -1749,9 +1790,9 @@ function renderReportPage(report){
   const media=document.getElementById('report-detail-media');
   media.replaceChildren();
   if(report.videoUrl){
-    const video=document.createElement('video');video.src=report.videoUrl;video.controls=true;video.playsInline=true;video.poster=report.image||'';video.preload='metadata';media.append(video);
+    const video=document.createElement('video');video.src=mpSafeUrl(report.videoUrl);video.controls=true;video.playsInline=true;video.poster=mpSafeUrl(report.image);video.preload='metadata';media.append(video);
   }else if(report.image){
-    const img=document.createElement('img');img.src=report.image;img.alt=report.title;img.decoding='async';media.append(img);
+    const img=document.createElement('img');img.src=mpSafeUrl(report.image);img.alt=report.title;img.decoding='async';media.append(img);
   }
   document.getElementById('report-detail-figure').classList.toggle('hidden',!report.image&&!report.videoUrl&&report.format!=='Audiovisuel');
   document.getElementById('report-video-note').classList.toggle('hidden',!(report.format==='Audiovisuel'&&!report.videoUrl));
@@ -1768,7 +1809,7 @@ function renderJobPage(job){
   setDetailText('job-detail-deadline',job.deadline);
   const desc=document.getElementById('job-detail-description');desc.textContent=job.description||'';desc.classList.toggle('hidden',!job.description);
   const source=document.getElementById('job-detail-external');
-  const sourceUrl=job.applyUrl||state.defaultJobsRedirectUrl||'';
+  const sourceUrl=mpSafeUrl(job.applyUrl||state.defaultJobsRedirectUrl||'');
   source.classList.toggle('hidden',!/^https?:\/\//i.test(sourceUrl));if(/^https?:\/\//i.test(sourceUrl))source.href=sourceUrl;else source.removeAttribute('href');
   jobForm.reset();cvInput.value='';validateCV();hideJobFeedback();
   document.getElementById('ja-job-id').value=job.id;
@@ -1829,3 +1870,44 @@ document.querySelector('.skip-link')?.addEventListener('click',event=>{
   [mpReportDetail,mpJobDetail,mpNotFoundDetail].find(view=>!view.classList.contains('hidden'))?.querySelector('h1')?.focus({preventScroll:true});
   window.scrollTo({top:0,behavior:'instant'});
 });
+
+// Connexion au CRM : un projet non configuré reste explicitement en maquette.
+// Les brouillons et données privées ne sont jamais renvoyés par cette API.
+async function mpLoadPublished(){
+  let res,data;
+  try {res=await fetch('/api/public/content',{cache:'no-store'});if(res.status===404)return;data=await res.json();} catch{return;}
+  if(data.mode==='preview')return;
+  if(!res.ok||data.mode!=='connected'){showToast('Les contenus du CRM sont temporairement indisponibles.');return;}
+  const all=Array.isArray(data.items)?data.items:[];
+  const items=k=>all.filter(x=>x.kind===k).map(x=>({...x.payload,id:x.slug}));
+  state.reports=items('reports');state.jobs=items('jobs');state.socialPosts=items('social');state.tweets=items('tweets');
+  state.radioPrograms=items('radio');state.adCampaigns=items('campaigns');state.adIdx=0;state.reportsPage=1;
+  const regions=items('regions');SENEGAL_REGIONS.splice(0,SENEGAL_REGIONS.length,...regions);
+  SENEGAL_REGIONS.forEach(refreshRegionComputedTotals);
+  const defaultRegion=SENEGAL_REGIONS.find(x=>x.id===selectedRegionId)||SENEGAL_REGIONS[0];
+  if(defaultRegion)renderRegionDetail(defaultRegion,false);
+  else {document.getElementById('map-detail-name').textContent='Aucune région publiée';document.getElementById('map-org-tabs').replaceChildren();['map-detail-total','map-detail-ongoing','map-detail-done','map-detail-prep','map-detail-ngos','map-detail-ngoinfo','map-detail-benef','map-detail-impacts','map-detail-challenges','map-detail-case'].forEach(id=>document.getElementById(id).textContent='—');}
+  renderRegionPills();renderMapMarkers();
+  const rates=items('rates').find(x=>x.id==='production');if(rates)for(const k of Object.keys(quoteRates))if(Number.isFinite(rates[k])&&rates[k]>=0)quoteRates[k]=rates[k];
+  const cfg=items('settings').find(x=>x.id==='website');
+  if(cfg){
+    if(typeof cfg.heroTitle==='string'&&cfg.heroTitle)I18N.fr.hero_title=cfg.heroTitle;
+    if(typeof cfg.heroDescription==='string'&&cfg.heroDescription)I18N.fr.hero_desc=cfg.heroDescription;
+    if(/^https:\/\/www\.youtube\.com\/embed\//.test(cfg.heroVideo||''))heroVideoUrl=cfg.heroVideo;
+    for(const k of ['facebook','instagram','twitter','youtube']){const u=mpSafeUrl(cfg[k]);if(u)document.querySelectorAll('a[aria-label="'+k+'" i]').forEach(a=>a.href=u);}
+    if(cfg.mapUpdated){mapLastUpdated=cfg.mapUpdated;updateMapUpdatedBadge();}
+    if(cfg.contactEmail)document.getElementById('mp-commercial-email').textContent=cfg.contactEmail;
+  }
+  items('translations').forEach(o=>{if(Object.hasOwn(I18N,o.lang)&&Object.hasOwn(I18N[o.lang],o.key)&&o.key!=='dir'&&typeof o.value==='string')I18N[o.lang][o.key]=o.value;});
+  const seo=items('seo').find(x=>x.id==='home');if(seo&&seo.description)document.querySelector('meta[name=description]')?.setAttribute('content',seo.description);
+  if(seo&&seo.title&&!location.hash.startsWith('#/'))document.title=seo.title;
+  renderAdBanner();renderReports();renderJobs();renderSocialFeed();renderTweets();renderRadioStations();updateQuote();
+  if(cfg||items('translations').length)applyLanguage(state.lang);
+  // Met à jour la page ouverte si elle dépend d'une fiche publiée.
+  if(mpOpenRoute){mpOpenRoute='';renderDetailRoute();}
+  mpContactsEnabled=Boolean(data.contacts);if(mpContactsEnabled)mpEnableContacts();
+  mpApplicationsEnabled=Boolean(data.applications);
+  if(mpApplicationsEnabled){const note=jobForm.querySelector('[data-preview-note]');if(note){note.removeAttribute('data-preview-note');note.textContent='Vos informations et votre CV seront transmis uniquement à l’équipe autorisée à traiter votre candidature. Ne transmettez pas de document d’identité ni de données sensibles non nécessaires.';
+    const label=document.createElement('label');label.className='mp-job-field mp-job-field-wide';const check=document.createElement('input');check.type='checkbox';check.name='consent';check.value='yes';check.required=true;check.style.width='auto';label.append(check,document.createTextNode(' J’accepte la transmission de ces informations pour le traitement de cette candidature.'));note.after(label);}}
+}
+mpLoadPublished();
