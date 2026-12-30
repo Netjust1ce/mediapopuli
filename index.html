@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediaPopuli : reportages, données territoriales et radio communautaire pour le développement local au Sénégal." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#0a2f55" />
+  <link rel="icon" href="assets/mediapopuli_logo_icon.png" type="image/png" />
+  <title>Mediapopuli — Développement Local au Sénégal | Reportages &amp; Radio Communautaire</title>
+  <link rel="stylesheet" href="css/tailwind.css" />
+  <script src="vendor/lucide.js"></script>
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <script src="vendor/leaflet.js"></script>
+  <link href="vendor/fonts/fonts.css" rel="stylesheet" />
+  <script src="vendor/jspdf.js"></script>
+  <script src="vendor/jspdf-autotable.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="antialiased overflow-x-hidden pb-20 md:pb-0 selection:bg-un-100 selection:text-un-900">
+
+  <a class="skip-link" href="#top">Aller au contenu</a>
+  <!-- Toast Container -->
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-20 md:bottom-5 right-0 md:right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-un-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 gap-2 sm:gap-3">
+        <a href="#top" class="flex items-center gap-2.5 shrink-0" aria-label="MediaPopuli">
+          <img src="assets/mediapopuli_logo_full.png" alt="Logo officiel MediaPopuli" width="1246" height="263" class="h-8 sm:h-9 w-auto object-contain" />
+          <span data-i18n="brand_sub" class="text-[11px] font-medium text-un-700 hidden 2xl:inline-block border-l border-un-200 pl-2.5 whitespace-nowrap">Développement local • Sénégal</span>
+        </a>
+
+        <nav class="mp-desktop-nav hidden xl:flex items-center gap-5 text-sm font-medium text-slate-600" aria-label="Navigation principale">
+          <a href="#reportages" data-i18n="nav_reports" class="hover:text-un-600 transition-colors whitespace-nowrap">Reportages</a>
+          <a href="#donnees" data-i18n="nav_data" class="hover:text-un-600 transition-colors whitespace-nowrap">Données Sénégal</a>
+          <a href="#cartographie" data-i18n="nav_map" class="hover:text-un-600 transition-colors whitespace-nowrap">Cartographie</a>
+          <a href="#emplois" data-i18n="nav_jobs" class="hover:text-un-600 transition-colors whitespace-nowrap">Emplois</a>
+          <a href="#reseaux" data-i18n="nav_social" class="hover:text-un-600 transition-colors whitespace-nowrap">Actualités Réseaux</a>
+          <a href="#production" data-i18n="nav_prod" class="hover:text-un-600 transition-colors whitespace-nowrap">Commander</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Language Switcher -->
+          <div class="inline-flex items-center rounded-lg border border-un-200 bg-un-50/70 p-0.5 text-[11px] font-semibold" role="group" aria-label="Langue">
+            <button type="button" data-lang="fr" class="lang-btn px-2 py-1 rounded-md bg-un-500 text-white transition-colors">FR</button>
+            <button type="button" data-lang="en" class="lang-btn px-2 py-1 rounded-md text-slate-600 hover:text-un-900 transition-colors">EN</button>
+            <button type="button" data-lang="ar" class="lang-btn px-2 py-1 rounded-md text-slate-600 hover:text-un-900 transition-colors">AR</button>
+            <button type="button" data-lang="es" class="lang-btn px-2 py-1 rounded-md text-slate-600 hover:text-un-900 transition-colors">ES</button>
+          </div>
+
+          <!-- Discreet Support / Donate Button -->
+          <button id="open-donate-btn" type="button" aria-label="Soutenir MediaPopuli" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-un-200 bg-white hover:bg-un-50 text-xs font-medium text-un-800 transition-colors whitespace-nowrap">
+            <i data-lucide="heart" class="w-3.5 h-3.5 text-un-500"></i>
+            <span data-i18n="btn_donate_discreet">Soutenir</span>
+          </button>
+
+
+
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="xl:hidden p-2 rounded-lg border border-un-200 text-un-900 hover:bg-un-50" aria-label="Menu">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="hidden xl:hidden pb-4 pt-2 border-t border-un-100">
+        <div class="flex flex-col gap-1 text-sm font-medium text-slate-700">
+          <a href="#reportages" data-i18n="nav_reports" class="px-3 py-2 rounded-lg hover:bg-un-50">Reportages</a>
+          <a href="#donnees" data-i18n="nav_data" class="px-3 py-2 rounded-lg hover:bg-un-50">Données Sénégal</a>
+          <a href="#cartographie" data-i18n="nav_map" class="px-3 py-2 rounded-lg hover:bg-un-50">Cartographie</a>
+          <a href="#emplois" data-i18n="nav_jobs" class="px-3 py-2 rounded-lg hover:bg-un-50">Emplois</a>
+          <a href="#reseaux" data-i18n="nav_social" class="px-3 py-2 rounded-lg hover:bg-un-50">Actualités Réseaux</a>
+          <a href="#production" data-i18n="nav_prod" class="px-3 py-2 rounded-lg hover:bg-un-50">Commander</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+  <!-- Hero Section -->
+  <section id="top" class="bg-gradient-to-b from-un-50 to-white border-b border-un-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div class="grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-un-200 text-un-700 text-xs font-semibold shadow-sm">
+            <span class="w-2 h-2 rounded-full bg-un-500"></span>
+            <span id="hero-badge-el" data-i18n="hero_badge">Sénégal • Territoires &amp; Développement Local</span>
+          </div>
+
+          <h1 id="hero-title-el" data-i18n="hero_title" class="font-editorial text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight text-un-900">
+            Reportages audiovisuels &amp; écrits ancrés dans les réalités locales du Sénégal.
+          </h1>
+
+          <p id="hero-desc-el" data-i18n="hero_desc" class="text-slate-600 text-base sm:text-lg leading-relaxed">
+            <strong>Mediapopuli</strong> produit des contenus éditoriaux pour les institutions de développement international, les ONG et les organismes étatiques, en intégrant les données socio-économiques, environnementales, sanitaires, éducatives, démographiques, agricoles et de politique &amp; gouvernance locale.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a id="hero-cta-prod-link" href="#production" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-un-500 hover:bg-un-600 text-white font-semibold text-sm shadow-sm transition-colors">
+              <i data-lucide="video" class="w-4 h-4"></i>
+              <span data-i18n="hero_cta_prod">Commander un reportage</span>
+            </a>
+            <a href="#reportages" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white hover:bg-un-50 border border-un-200 text-un-900 font-semibold text-sm transition-colors">
+              <i data-lucide="newspaper" class="w-4 h-4 text-un-500"></i>
+              <span data-i18n="hero_cta_reports">Explorer les reportages</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="rounded-2xl overflow-hidden shadow-lg border border-un-200 bg-white">
+            <div id="hero-video-wrap" class="relative w-full aspect-video bg-un-900 overflow-hidden group">
+              <img id="hero-img-el" fetchpriority="high" src="assets/watermarked_img_2092023143138876546.webp" alt="Vidéo de présentation MediaPopuli — Coulisses et projets au Sénégal" class="w-full h-full object-cover opacity-90 group-hover:scale-[1.02] transition-transform duration-300" />
+              <div class="absolute inset-0 bg-gradient-to-t from-un-900/80 via-un-900/25 to-transparent flex flex-col items-center justify-center p-4 text-center">
+                <button id="hero-play-btn" type="button" aria-label="Lire la vidéo de présentation MediaPopuli" class="w-16 h-16 rounded-full text-white flex items-center justify-center shadow-xl hover:scale-105 transition-transform" style="background-color:#f38a0d;">
+                  <i data-lucide="play" class="w-7 h-7 fill-white ml-0.5"></i>
+                </button>
+                <span data-i18n="hero_vid_caption" class="mt-3 px-3 py-1 rounded-full bg-white/95 text-un-900 text-[11px] font-bold shadow-sm">Vidéo de présentation • Coulisses &amp; projets réalisés</span>
+              </div>
+            </div>
+            <div class="p-4 bg-un-800 text-white grid grid-cols-3 gap-2 text-center">
+              <div>
+                <div class="text-lg font-bold">14</div>
+                <div data-i18n="stat_regions" class="text-[11px] text-un-100">Régions du Sénégal</div>
+              </div>
+              <div>
+                <div class="text-lg font-bold">10</div>
+                <div data-i18n="stat_themes" class="text-[11px] text-un-100">Thématiques carte</div>
+              </div>
+              <div>
+                <div class="text-lg font-bold">Écrit &amp; AV</div>
+                <div data-i18n="stat_formats" class="text-[11px] text-un-100">Formats terrain</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Piliers éditoriaux: Cœur de métier, Mission, Vision & Valeurs, Impact social -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-8">
+        <div class="bg-white rounded-xl border border-un-100 p-4 space-y-1 shadow-sm">
+          <div class="flex items-center gap-2 text-un-600 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="video" class="w-4 h-4"></i>
+            <span data-i18n="pil_core_t">Cœur de métier</span>
+          </div>
+          <p data-i18n="pil_core_d" class="text-xs text-slate-600 leading-relaxed">Reportages audiovisuels et écrits et collecte de données territoriales au Sénégal.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-un-100 p-4 space-y-1 shadow-sm">
+          <div class="flex items-center gap-2 text-un-600 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="target" class="w-4 h-4"></i>
+            <span data-i18n="pil_miss_t">Mission</span>
+          </div>
+          <p data-i18n="pil_miss_d" class="text-xs text-slate-600 leading-relaxed">Éclairer le développement local en relayant la voix des communautés et des acteurs terrain.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-un-100 p-4 space-y-1 shadow-sm">
+          <div class="flex items-center gap-2 text-un-600 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="compass" class="w-4 h-4"></i>
+            <span data-i18n="pil_vis_t">Vision &amp; Valeurs</span>
+          </div>
+          <p data-i18n="pil_vis_d" class="text-xs text-slate-600 leading-relaxed">Rigueur des données, indépendance éditoriale, inclusion et utilité publique.</p>
+        </div>
+        <div class="bg-white rounded-xl border border-un-100 p-4 space-y-1 shadow-sm">
+          <div class="flex items-center gap-2 text-un-600 text-xs font-bold uppercase tracking-wider">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span data-i18n="pil_imp_t">Impact social</span>
+          </div>
+          <p data-i18n="pil_imp_d" class="text-xs text-slate-600 leading-relaxed">Des productions conçues comme outils de communication sociale pour la décision et le plaidoyer.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Paid Ad Banner with Illustrative Image -->
+  <section id="banniere" aria-label="Bannière publicitaire partenaire" class="bg-white border-b border-un-100 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-2xl bg-gradient-to-r from-un-900 via-un-800 to-un-600 text-white p-4 sm:p-5 shadow-sm overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <img id="ad-img" src="assets/watermarked_img_732413173860198343.webp" alt="Campagne partenaire" class="w-20 h-16 sm:w-28 sm:h-20 rounded-xl object-cover border border-white/25 shrink-0" />
+            <div class="min-w-0 space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-white/15 border border-white/25 text-[10px] font-bold uppercase tracking-wider" data-i18n="ad_badge">Campagne Partenaire</span>
+                <span id="ad-org" class="text-xs text-un-100 font-medium truncate">Programme Agroécologie &amp; Femmes Rurales</span>
+              </div>
+              <h3 id="ad-title" class="text-sm sm:text-base font-bold text-white leading-snug">Résilience climatique et économie sociale dans les territoires du Sénégal</h3>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0 flex-wrap">
+            <a id="ad-cta-link" href="#production" class="px-4 py-2 rounded-xl bg-white text-un-900 hover:bg-un-50 text-xs font-bold transition-colors flex items-center gap-1.5">
+              <i data-lucide="external-link" class="w-3.5 h-3.5 text-un-600"></i>
+              <span data-i18n="ad_learn">Visiter</span>
+            </a>
+            <button id="open-ad-modal-btn" type="button" class="px-4 py-2 rounded-xl bg-un-500 hover:bg-un-600 border border-white/25 text-white text-xs font-bold transition-colors flex items-center gap-1.5 shadow-sm">
+              <i data-lucide="megaphone" class="w-3.5 h-3.5"></i>
+              <span data-i18n="ad_book">Promouvoir</span>
+            </button>
+          </div>
+        </div>
+        <div id="ad-dots" class="flex items-center gap-1.5 mt-3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Reportages Écrits & Audiovisuels -->
+  <section id="reportages" class="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div>
+        <span data-i18n="sec_reports_tag" class="text-xs font-bold uppercase tracking-wider text-un-600">Contenus écrits &amp; audiovisuels</span>
+        <h2 data-i18n="sec_reports_title" class="font-editorial text-2xl sm:text-3xl font-bold text-un-900 mt-1">Reportages sur le développement local</h2>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 w-full md:w-auto">
+        <div class="inline-flex rounded-xl border border-un-200 bg-un-50 p-1 text-xs font-semibold self-start">
+          <button type="button" data-fmt="all" data-i18n="fmt_all" class="fmt-btn px-3 py-1.5 rounded-lg bg-un-500 text-white">Tous</button>
+          <button type="button" data-fmt="Écrit" data-i18n="fmt_written" class="fmt-btn px-3 py-1.5 rounded-lg text-slate-600">Écrit</button>
+          <button type="button" data-fmt="Audiovisuel" data-i18n="fmt_av" class="fmt-btn px-3 py-1.5 rounded-lg text-slate-600">Audiovisuel</button>
+        </div>
+        <div class="relative w-full sm:w-60">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+          <input id="report-search" type="search" aria-label="Rechercher un reportage" placeholder="Rechercher..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-un-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-un-500" />
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 Theme Filters -->
+    <div class="flex flex-wrap gap-2 mb-7" id="theme-filters">
+      <button type="button" data-theme="all" data-i18n="filter_all" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-un-500 text-white transition-colors">Toutes</button>
+      <button type="button" data-theme="Genre" data-i18n="t_genre" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Genre</button>
+      <button type="button" data-theme="Agriculture & Économie sociale" data-i18n="t_agri" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Agriculture &amp; Économie sociale</button>
+      <button type="button" data-theme="Santé" data-i18n="t_health" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Santé</button>
+      <button type="button" data-theme="Éducation et Formation" data-i18n="t_edu" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Éducation et Formation</button>
+      <button type="button" data-theme="Droits humains" data-i18n="t_rights" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Droits humains</button>
+      <button type="button" data-theme="Handicap" data-i18n="t_handicap" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Handicap</button>
+      <button type="button" data-theme="Gouvernance locale" data-i18n="t_gov" class="theme-filter-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Gouvernance locale</button>
+    </div>
+
+    <div id="reports-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <nav id="reports-pagination" class="mp-reports-pagination hidden" aria-label="Pages de reportages">
+      <p id="reports-range" class="mp-reports-range" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="reports-page-buttons" class="mp-reports-page-buttons"></div>
+    </nav>
+    <div id="reports-empty" class="hidden text-center py-10 bg-un-50 rounded-2xl border border-un-100">
+      <p class="text-slate-600 text-sm">Aucun reportage trouvé.</p>
+      <button id="reset-filters-btn" type="button" class="mt-3 px-4 py-2 rounded-lg bg-un-500 text-white text-xs font-semibold">Réinitialiser</button>
+    </div>
+  </section>
+
+  <!-- Section 2: Données Territoriales du Sénégal (compact & smart) -->
+  <section id="donnees" class="py-10 bg-un-50/60 border-y border-un-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="mb-6">
+        <span class="text-xs font-bold uppercase tracking-wider text-un-600" data-i18n="sec_data_tag">Base éditoriale • Sénégal</span>
+        <h2 class="font-editorial text-2xl font-bold text-un-900 mt-1" data-i18n="sec_data_title">Axes de données pris en compte dans nos enquêtes</h2>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="trending-up" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_socio">Potentiels socio-économiques</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="leaf" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_env">Défis environnementaux</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="graduation-cap" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_edu">Éducation &amp; Formation</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="heart-pulse" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_health">Système sanitaire</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="users" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_demo">Démographie</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="sprout" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_agri">Agriculture</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="droplets" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_water">Accès à l'eau</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="accessibility" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_handicap">Handicap &amp; Droits humains</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="compass" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_tourism">Tourisme &amp; Culture</div>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-un-100 text-center">
+          <i data-lucide="landmark" class="w-5 h-5 text-un-500 mx-auto mb-1.5"></i>
+          <div class="text-xs font-bold text-un-900" data-i18n="d_gov">Politique &amp; Gouvernance</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2b: Cartographie Interactive des 14 Régions du Sénégal (Projets ONG multi-thèmes, Impacts & Défis) -->
+  <section id="cartographie" class="py-12 sm:py-14 bg-white border-b border-un-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-un-600" data-i18n="map_tag">14 régions du Sénégal • Projets &amp; Territoires</span>
+            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-un-50 border border-un-200 text-[10px] font-semibold text-un-700">
+              <i data-lucide="clock" class="w-3 h-3"></i>
+              <span data-i18n="map_updated_lbl">Mis à jour</span> : <span id="map-last-updated">—</span>
+            </span>
+          </div>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-un-900 mt-1" data-i18n="map_title">Cartographie des projets ONG, impacts &amp; défis</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1" data-i18n="map_sub">Explorez les structures actives par thématique et statut (en cours, achevés, en préparation) dans les 14 régions du Sénégal.</p>
+        </div>
+        <div class="flex flex-wrap gap-2 self-start">
+          <button id="download-case-pdf-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-un-900 hover:bg-un-800 text-white text-xs font-semibold shadow-sm transition-colors">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span data-i18n="map_dl_pdf">Étude de cas (PDF)</span>
+          </button>
+          <button id="open-db-dl-btn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-un-500 hover:bg-un-600 text-white text-xs font-semibold shadow-sm transition-colors">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i>
+            <span data-i18n="map_dl_db">Base de données (CSV)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable Map Theme Filters with Icons -->
+      <div id="map-theme-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-2.5 snap-x">
+        <button type="button" data-mtheme="all" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-un-500 text-white transition-colors"><i data-lucide="layers" class="w-3.5 h-3.5"></i><span data-i18n="filter_all">Toutes</span></button>
+        <button type="button" data-mtheme="Genre" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="users" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_genre">Genre</span></button>
+        <button type="button" data-mtheme="Agriculture & Économie sociale" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="sprout" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_agri">Agriculture &amp; Économie sociale</span></button>
+        <button type="button" data-mtheme="Santé" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_health">Santé</span></button>
+        <button type="button" data-mtheme="Éducation et Formation" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-un-500"></i><span data-i18n="t_edu">Éducation et Formation</span></button>
+        <button type="button" data-mtheme="Droits humains" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="scale" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_rights">Droits humains</span></button>
+        <button type="button" data-mtheme="Handicap" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="accessibility" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_handicap">Handicap</span></button>
+        <button type="button" data-mtheme="Gouvernance locale" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="landmark" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_gov">Gouvernance locale</span></button>
+        <button type="button" data-mtheme="Accès à l'eau" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="droplets" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_water">Accès à l'eau</span></button>
+        <button type="button" data-mtheme="Conflits et post-conflit" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="shield-alert" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_conflict">Conflits &amp; post-conflit</span></button>
+        <button type="button" data-mtheme="Tourisme et culture" class="map-filter-btn shrink-0 snap-start inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors"><i data-lucide="compass" class="w-3.5 h-3.5 text-un-600"></i><span data-i18n="t_tourism">Tourisme &amp; culture</span></button>
+      </div>
+
+      <!-- Status Filter Strip (En cours / Achevés / En préparation) -->
+      <div id="map-status-filters" class="flex flex-wrap items-center gap-1.5 mb-4">
+        <button type="button" data-mstatus="all" class="map-status-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-un-900 text-white transition-colors" data-i18n="status_all">Tous les statuts</button>
+        <button type="button" data-mstatus="ongoing" class="map-status-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white border border-un-200 text-un-800 hover:bg-un-50 transition-colors" data-i18n="status_ongoing">En cours</button>
+        <button type="button" data-mstatus="done" class="map-status-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white border border-un-200 text-un-800 hover:bg-un-50 transition-colors" data-i18n="status_done">Achevés</button>
+        <button type="button" data-mstatus="prep" class="map-status-btn px-3 py-1 rounded-lg text-[11px] font-semibold bg-white border border-un-200 text-un-800 hover:bg-un-50 transition-colors" data-i18n="status_prep">En préparation</button>
+      </div>
+
+      <!-- Quantified Summary Counters (4 KPIs recomputed with filters & Webmaster edits) -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
+        <div class="bg-un-50 border border-un-200 rounded-xl p-3 text-center">
+          <div id="map-kpi-total" class="text-xl sm:text-2xl font-bold text-un-900">0</div>
+          <div class="text-[11px] font-semibold text-un-700" data-i18n="map_kpi_total">Projets recensés</div>
+        </div>
+        <div class="bg-white border border-un-200 rounded-xl p-3 text-center">
+          <div id="map-kpi-ongoing" class="text-xl sm:text-2xl font-bold text-un-500">0</div>
+          <div class="text-[11px] font-semibold text-slate-600" data-i18n="map_kpi_ongoing">En cours</div>
+        </div>
+        <div class="bg-white border border-un-200 rounded-xl p-3 text-center">
+          <div id="map-kpi-done" class="text-xl sm:text-2xl font-bold text-un-800">0</div>
+          <div class="text-[11px] font-semibold text-slate-600" data-i18n="map_kpi_done">Achevés</div>
+        </div>
+        <div class="bg-white border border-un-200 rounded-xl p-3 text-center">
+          <div id="map-kpi-prep" class="text-xl sm:text-2xl font-bold text-un-600">0</div>
+          <div class="text-[11px] font-semibold text-slate-600" data-i18n="map_kpi_prep">En préparation</div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Leaflet Map Container -->
+        <div class="lg:col-span-7 space-y-2.5">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-un-200 shadow-sm bg-un-50">
+            <div id="senegal-map" class="w-full h-[390px] sm:h-[460px]" aria-label="Carte interactive des régions du Sénégal"></div>
+            <button type="button" id="map-reset-view" class="mp-map-reset" aria-label="Revenir à la vue nationale"><i data-lucide="maximize" class="w-3.5 h-3.5"></i> Vue d’ensemble</button>
+            <div class="pointer-events-none absolute top-3 right-3 z-[400] inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 border border-un-200 shadow-sm text-[11px] font-bold text-un-900">
+              <img src="assets/mediapopuli_logo_icon.png" alt="MediaPopuli" class="w-4 h-4 rounded object-contain" />
+              <span>MediaPopuli</span>
+            </div>
+          </div>
+          <div id="map-legend" class="flex flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-2 rounded-xl bg-un-50/70 border border-un-100 text-[11px] font-medium text-slate-700"></div>
+        </div>
+
+        <!-- Region Detail Card (with multi-organization switcher) -->
+        <div class="lg:col-span-5 bg-un-50/70 rounded-2xl border border-un-200 p-5 sm:p-6 space-y-4">
+          <div class="flex items-start justify-between gap-3 border-b border-un-200 pb-3">
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-un-600" data-i18n="map_region_lbl">Région sélectionnée</span>
+                <span id="map-detail-status" class="px-2 py-0.5 rounded bg-un-100 text-un-800 text-[10px] font-bold uppercase">En cours</span>
+              </div>
+              <h3 id="map-detail-name" class="font-editorial text-2xl font-bold text-un-900">Dakar</h3>
+            </div>
+            <span id="map-detail-theme" class="px-2.5 py-1 rounded-full bg-un-500 text-white text-[11px] font-semibold shrink-0">Multi-thèmes</span>
+          </div>
+
+          <!-- Organization / Structure Switcher inside selected region -->
+          <div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-un-700 mb-1.5" data-i18n="map_orgs_lbl">Structures &amp; thématiques dans la zone</div>
+            <div id="map-org-tabs" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="bg-white rounded-xl border border-un-100 py-2 px-1">
+              <div id="map-detail-total" class="text-lg font-bold text-un-900">0</div>
+              <div class="text-[10px] font-semibold text-slate-500" data-i18n="map_cnt_total">Total</div>
+            </div>
+            <div class="bg-white rounded-xl border border-un-100 py-2 px-1">
+              <div id="map-detail-ongoing" class="text-lg font-bold text-un-500">0</div>
+              <div class="text-[10px] font-semibold text-slate-500" data-i18n="map_cnt_ongoing">En cours</div>
+            </div>
+            <div class="bg-white rounded-xl border border-un-100 py-2 px-1">
+              <div id="map-detail-done" class="text-lg font-bold text-un-800">0</div>
+              <div class="text-[10px] font-semibold text-slate-500" data-i18n="map_cnt_done">Achevés</div>
+            </div>
+            <div class="bg-white rounded-xl border border-un-100 py-2 px-1">
+              <div id="map-detail-prep" class="text-lg font-bold text-un-600">0</div>
+              <div class="text-[10px] font-semibold text-slate-500" data-i18n="map_cnt_prep">Préparation</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-un-700 mb-1" data-i18n="map_ngos_lbl">ONG &amp; Programmes actifs</div>
+              <p id="map-detail-ngos" class="text-slate-900 font-semibold leading-relaxed"></p>
+              <p id="map-detail-ngoinfo" class="text-slate-600 text-xs mt-1 leading-relaxed"></p>
+            </div>
+            <div class="bg-un-100/60 rounded-xl border border-un-200 p-3">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-un-800 mb-1 flex items-center gap-1.5">
+                <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
+                <span data-i18n="map_benef_lbl">Bénéficiaires du programme</span>
+              </div>
+              <p id="map-detail-benef" class="text-un-900 text-xs sm:text-sm font-medium leading-relaxed"></p>
+            </div>
+            <div class="bg-white rounded-xl border border-un-100 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-un-600 mb-1 flex items-center gap-1.5">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span data-i18n="map_impacts_lbl">Impacts &amp; Réalisations</span>
+              </div>
+              <p id="map-detail-impacts" class="text-slate-700 text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+            <div class="bg-white rounded-xl border border-un-100 p-3.5">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-un-600 mb-1 flex items-center gap-1.5">
+                <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+                <span data-i18n="map_challenges_lbl">Défis locaux identifiés</span>
+              </div>
+              <p id="map-detail-challenges" class="text-slate-700 text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+            <div class="bg-un-900 text-white rounded-xl p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-un-200 flex items-center gap-1.5">
+                  <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                  <span data-i18n="map_case_lbl">Étude de cas • Bonne pratique</span>
+                </div>
+                <button id="card-download-pdf-btn" type="button" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-un-500 hover:bg-un-600 text-[10px] font-bold text-white transition-colors">
+                  <i data-lucide="file-down" class="w-3 h-3"></i> PDF
+                </button>
+              </div>
+              <p id="map-detail-case" class="text-un-50 text-xs sm:text-sm leading-relaxed"></p>
+            </div>
+          </div>
+
+          <p class="text-[11px] text-slate-500 leading-snug pt-1" data-i18n="map_note">
+            Données issues de la maquette d’origine, à confirmer auprès des structures avant publication.
+          </p>
+        </div>
+      </div>
+
+      <!-- Compact 14-Region Quick Selector Grid -->
+      <div id="map-region-pills" class="flex flex-wrap gap-1.5 mt-5"></div>
+    </div>
+  </section>
+
+  <!-- Section 3: Actualités Réseaux Sociaux (2 vidéos Facebook + 1 vidéo YouTube Mediapopuli) -->
+  <section id="reseaux" class="py-12 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-un-600">Mediapopuli Live</span>
+        <h2 data-i18n="sec_social_title" class="font-editorial text-2xl sm:text-3xl font-bold text-un-900 mt-1">Actualités Réseaux Sociaux</h2>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://www.facebook.com/share/v/1A2N9XRL4Q/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-9 h-9 rounded-full bg-un-50 border border-un-200 text-un-600 hover:bg-un-500 hover:text-white flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-4 h-4"></i></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-9 h-9 rounded-full bg-un-50 border border-un-200 text-un-600 hover:bg-un-500 hover:text-white flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-4 h-4"></i></a>
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-9 h-9 rounded-full bg-un-50 border border-un-200 text-un-600 hover:bg-un-500 hover:text-white flex items-center justify-center transition-colors"><i data-lucide="twitter" class="w-4 h-4"></i></a>
+        <a href="https://youtu.be/FoQDtAmiMmM?feature=shared" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-9 h-9 rounded-full bg-un-50 border border-un-200 text-un-600 hover:bg-un-500 hover:text-white flex items-center justify-center transition-colors"><i data-lucide="youtube" class="w-4 h-4"></i></a>
+      </div>
+    </div>
+
+    <div id="social-feed-grid" class="grid md:grid-cols-3 gap-6"></div>
+
+    <!-- 3 Derniers Tweets Feed Dynamique avec Images -->
+    <div class="mt-6 bg-un-50/70 rounded-2xl border border-un-200 p-4 sm:p-5">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <div class="flex items-center gap-2 text-un-900 font-bold text-sm">
+          <i data-lucide="twitter" class="w-4 h-4 text-un-500"></i>
+          <span data-i18n="tw_feed_title">Twitter • 3 derniers tweets</span>
+        </div>
+        <span class="text-[11px] font-semibold text-un-600">@mediapopuli</span>
+      </div>
+      <div id="twitter-feed-list" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Section 3b: Offres d'emploi ciblées par thématique (trafic & collecte de données) -->
+  <section id="emplois" class="py-12 sm:py-14 bg-white border-t border-un-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-un-600" data-i18n="sec_jobs_tag">Opportunités • Sénégal</span>
+          <h2 class="font-editorial text-2xl sm:text-3xl font-bold text-un-900 mt-1" data-i18n="sec_jobs_title">Offres d'emploi par thématique</h2>
+          <p class="text-slate-600 text-sm sm:text-base mt-1" data-i18n="sec_jobs_sub">Postes et missions en lien avec le développement local au Sénégal (exemples à titre indicatif).</p>
+        </div>
+      </div>
+
+      <div id="jobs-theme-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-5 snap-x">
+        <button type="button" data-jtheme="all" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-un-500 text-white transition-colors" data-i18n="filter_all">Toutes</button>
+        <button type="button" data-jtheme="Genre" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Genre</button>
+        <button type="button" data-jtheme="Agriculture & Économie sociale" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Agriculture &amp; ESS</button>
+        <button type="button" data-jtheme="Santé" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Santé</button>
+        <button type="button" data-jtheme="Éducation et Formation" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Éducation</button>
+        <button type="button" data-jtheme="Accès à l'eau" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Accès à l'eau</button>
+        <button type="button" data-jtheme="Droits humains" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Droits humains</button>
+        <button type="button" data-jtheme="Handicap" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Handicap</button>
+        <button type="button" data-jtheme="Tourisme & Culture" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Tourisme &amp; Culture</button>
+        <button type="button" data-jtheme="Gouvernance locale" class="job-filter-btn shrink-0 snap-start px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white border border-un-200 text-slate-700 hover:bg-un-50 transition-colors">Gouvernance locale</button>
+      </div>
+
+      <div id="jobs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </div>
+  </section>
+
+  <!-- Section 4: Commander une production de reportage -->
+  <section id="production" class="py-12 sm:py-14 bg-un-50/70 border-t border-un-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-8">
+        <h2 data-i18n="sec_prod_title" class="font-editorial text-2xl sm:text-3xl font-bold text-un-900 mt-1">Commander une production de reportage</h2>
+        <p data-i18n="sec_prod_desc" class="text-slate-600 text-sm sm:text-base mt-1.5">
+          Commandez des reportages audiovisuels ou écrits documentés sur vos thématiques d'intervention au Sénégal.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-un-200 bg-white p-5 sm:p-8 shadow-sm">
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-7 space-y-5">
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label for="prod-theme" class="block text-xs font-bold uppercase tracking-wider text-un-800 mb-1.5">Thématique</label>
+                <select id="prod-theme" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 bg-white text-sm">
+                  <option value="Genre">Genre</option>
+                  <option value="Agriculture & Économie sociale">Agriculture &amp; Économie sociale</option>
+                  <option value="Santé">Santé</option>
+                  <option value="Éducation et Formation">Éducation et Formation</option>
+                  <option value="Droits humains">Droits humains</option>
+                  <option value="Handicap">Handicap</option>
+                  <option value="Gouvernance locale">Gouvernance locale</option>
+            <option value="Accès à l'eau">Accès à l'eau</option>
+            <option value="Conflits et post-conflit">Conflits et post-conflit</option>
+            <option value="Tourisme et culture">Tourisme et culture</option>
+                </select>
+              </div>
+              <div>
+                <label for="prod-region" class="block text-xs font-bold uppercase tracking-wider text-un-800 mb-1.5">Région / Zone (Sénégal)</label>
+                <select id="prod-region" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 bg-white text-sm">
+                  <option value="Dakar & Périurbain">Dakar &amp; Périurbain</option>
+                  <option value="Casamance (Ziguinchor / Kolda / Sédhiou)">Casamance (Ziguinchor / Kolda / Sédhiou)</option>
+                  <option value="Vallée du Fleuve (Saint-Louis / Matam)">Vallée du Fleuve (Saint-Louis / Matam)</option>
+                  <option value="Bassin Arachidier (Kaolack / Fatick / Diourbel)">Bassin Arachidier (Kaolack / Fatick)</option>
+                  <option value="Sénégal Oriental (Tambacounda / Kédougou)">Sénégal Oriental (Tambacounda / Kédougou)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="prod-format" class="block text-xs font-bold uppercase tracking-wider text-un-800 mb-1.5">Format de production</label>
+              <select id="prod-format" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 bg-white text-sm">
+                <option value="av">Reportage audiovisuel HD (vidéo + sous-titrage)</option>
+                <option value="ecrit">Dossier écrit &amp; reportage photo terrain</option>
+                <option value="pack" selected>Pack complet : Vidéo + Dossier écrit multilingue</option>
+              </select>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label for="prod-days" class="font-semibold text-un-900">Jours de terrain</label>
+                  <span id="prod-days-val" class="font-bold text-un-600">4 jours</span>
+                </div>
+                <input id="prod-days" type="range" min="1" max="15" step="1" value="4" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between text-sm mb-1.5">
+                  <label for="prod-langs" class="font-semibold text-un-900">Langues de livraison</label>
+                  <span id="prod-langs-val" class="font-bold text-un-600">2 langues</span>
+                </div>
+                <input id="prod-langs" type="range" min="1" max="4" step="1" value="2" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 rounded-2xl bg-un-800 text-white p-6 flex flex-col justify-between space-y-5">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-un-200 font-semibold">Budget estimatif</div>
+              <div class="mt-2 flex items-baseline gap-2 flex-wrap">
+                <span id="quote-eur" class="text-3xl font-bold">3 400 €</span>
+                <span id="quote-fcfa" class="text-xs text-un-200">(≈ 2 230 000 FCFA)</span>
+              </div>
+              <div class="mt-4 space-y-2 text-sm border-t border-un-700 pt-3">
+                <div class="flex justify-between">
+                  <span class="text-un-200">Zone :</span>
+                  <span id="quote-region" class="font-semibold text-right">Dakar &amp; Périurbain</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-un-200">Délai de livraison :</span>
+                  <span id="quote-duration" class="font-semibold">2 semaines</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="open-brief-modal-btn" type="button" class="w-full py-3 px-4 rounded-xl bg-un-500 hover:bg-un-600 text-white font-semibold text-sm transition-colors flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span data-i18n="btn_submit_brief">Demander une proposition</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  </main>
+  <!-- Dedicated report and application pages (static-preview routing). -->
+  <main id="detail-page" class="hidden mp-detail-page">
+    <div id="report-detail" class="hidden mp-report-detail">
+      <nav aria-label="Fil d'Ariane" class="mp-breadcrumb">
+        <a href="#top" data-i18n="detail_home">Accueil</a><i data-lucide="chevron-right" aria-hidden="true"></i>
+        <a href="#reportages" data-i18n="nav_reports">Reportages</a><i data-lucide="chevron-right" aria-hidden="true"></i>
+        <span id="report-breadcrumb-title" aria-current="page"></span>
+      </nav>
+      <article class="mp-reader" aria-labelledby="report-detail-title">
+        <div class="mp-article-heading">
+          <div class="mp-detail-badges">
+            <span id="report-detail-theme" class="mp-detail-tag"></span>
+            <span id="report-detail-format" class="mp-detail-format"></span>
+          </div>
+          <h1 id="report-detail-title" tabindex="-1" class="font-editorial"></h1>
+          <div class="mp-article-meta">
+            <span><i data-lucide="map-pin" aria-hidden="true"></i><span id="report-detail-region"></span></span>
+            <span><i data-lucide="clock-3" aria-hidden="true"></i><span id="report-detail-time"></span></span>
+          </div>
+          <p id="report-detail-excerpt" class="mp-article-intro"></p>
+        </div>
+        <div id="report-detail-body" class="mp-article-body"></div>
+        <figure id="report-detail-figure" class="mp-article-figure">
+          <div id="report-detail-media" class="mp-article-media"></div>
+          <figcaption id="report-video-note" class="hidden mp-article-note" data-i18n="detail_video_missing">La vidéo de ce reportage n'est pas encore disponible.</figcaption>
+        </figure>
+      </article>
+      <div class="mp-detail-bottom">
+        <a href="#reportages" class="mp-back-link"><i data-lucide="arrow-left" aria-hidden="true"></i><span data-i18n="detail_back_reports">Tous les reportages</span></a>
+      </div>
+    </div>
+
+    <div id="job-detail" class="hidden mp-job-detail">
+      <nav aria-label="Fil d'Ariane" class="mp-breadcrumb">
+        <a href="#top" data-i18n="detail_home">Accueil</a><i data-lucide="chevron-right" aria-hidden="true"></i>
+        <a href="#emplois" data-i18n="nav_jobs">Emplois</a><i data-lucide="chevron-right" aria-hidden="true"></i>
+        <span aria-current="page" data-i18n="job_apply_title">Candidature</span>
+      </nav>
+      <div class="mp-job-heading">
+        <span data-i18n="job_apply_title" class="mp-detail-tag">Candidature</span>
+        <h1 id="job-detail-title" tabindex="-1" class="font-editorial"></h1>
+        <p id="job-detail-org" class="mp-job-org"></p>
+      </div>
+      <div class="mp-job-layout">
+        <aside class="mp-job-summary" aria-labelledby="job-summary-title">
+          <h2 id="job-summary-title" data-i18n="job_summary">L'offre d'emploi</h2>
+          <div class="mp-job-fact"><i data-lucide="map-pin" aria-hidden="true"></i><div><span data-i18n="job_location">Lieu</span><strong id="job-detail-region"></strong></div></div>
+          <div class="mp-job-fact"><i data-lucide="briefcase" aria-hidden="true"></i><div><span data-i18n="job_contract">Type de contrat</span><strong id="job-detail-contract"></strong></div></div>
+          <div class="mp-job-fact"><i data-lucide="layers" aria-hidden="true"></i><div><span data-i18n="job_sector">Thématique</span><strong id="job-detail-theme"></strong></div></div>
+          <div class="mp-job-fact"><i data-lucide="calendar" aria-hidden="true"></i><div><span data-i18n="job_deadline">Échéance</span><strong id="job-detail-deadline"></strong></div></div>
+          <p id="job-detail-description" class="hidden mp-job-description"></p>
+          <a id="job-detail-external" class="hidden mp-back-link" target="_blank" rel="noopener noreferrer"><span data-i18n="job_original">Voir l'annonce originale</span><i data-lucide="external-link" aria-hidden="true"></i></a>
+          <a href="#emplois" class="mp-back-link mp-job-back"><i data-lucide="arrow-left" aria-hidden="true"></i><span data-i18n="job_back">Toutes les offres</span></a>
+        </aside>
+
+        <form id="job-apply-form" class="mp-job-form" method="post" enctype="multipart/form-data" aria-labelledby="job-form-heading" autocomplete="off">
+          <h2 id="job-form-heading" data-i18n="job_form_title">Votre candidature</h2>
+          <p class="mp-job-form-hint" data-i18n="job_required">Les champs marqués d'un * sont obligatoires.</p>
+          <p class="mp-preview-note" data-preview-note="form">Maquette : les informations ne sont ni envoyées ni enregistrées. Utilisez uniquement des données fictives.</p>
+          <input type="hidden" name="jobId" id="ja-job-id" />
+          <div class="mp-job-fields">
+            <div class="mp-job-field"><label for="ja-firstname"><span data-i18n="lbl_firstname">Prénom</span> *</label><input name="firstName" id="ja-firstname" type="text" required maxlength="100" autocomplete="given-name" /></div>
+            <div class="mp-job-field"><label for="ja-lastname"><span data-i18n="lbl_lastname">Nom</span> *</label><input name="lastName" id="ja-lastname" type="text" required maxlength="100" autocomplete="family-name" /></div>
+            <div class="mp-job-field"><label for="ja-email"><span data-i18n="lbl_email">E-mail</span> *</label><input name="email" id="ja-email" type="email" required maxlength="254" autocomplete="email" /></div>
+            <div class="mp-job-field"><label for="ja-phone" data-i18n="job_phone">Téléphone</label><input name="phone" id="ja-phone" type="tel" maxlength="40" autocomplete="tel" /></div>
+            <div class="mp-job-field"><label for="ja-region"><span data-i18n="job_region">Ville / Région de résidence</span> *</label><input name="region" id="ja-region" type="text" required maxlength="120" autocomplete="address-level2" /></div>
+            <div class="mp-job-field"><label for="ja-profile" data-i18n="job_profile">Profil / domaine professionnel</label><input name="profile" id="ja-profile" type="text" maxlength="160" /></div>
+            <div class="mp-job-field mp-job-field-wide"><label for="ja-message" data-i18n="job_message">Motivations / message</label><textarea name="message" id="ja-message" rows="4" maxlength="3000"></textarea></div>
+            <div class="mp-job-field mp-job-field-wide">
+              <label for="ja-cv"><span data-i18n="job_cv">Curriculum vitae (CV)</span> <span class="mp-job-optional" data-i18n="job_optional">facultatif</span></label>
+              <div class="mp-job-upload">
+                <i data-lucide="file-up" class="mp-job-upload-icon" aria-hidden="true"></i>
+                <div class="mp-job-upload-content">
+                  <div class="mp-cv-picker"><span data-i18n="job_cv_choose">Choisir un fichier</span><input name="cv" id="ja-cv" type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="ja-cv-help ja-cv-error" /></div>
+                  <p id="ja-cv-help" data-i18n="job_cv_help">Formats PDF, DOC et DOCX. 10 Mo maximum.</p>
+                  <div id="ja-cv-selection" class="hidden mp-job-cv-selection">
+                    <i data-lucide="file-check" aria-hidden="true"></i><span id="ja-cv-name"></span>
+                    <button type="button" id="ja-cv-remove" data-i18n="job_cv_remove">Retirer</button>
+                  </div>
+                  <p id="ja-cv-error" class="hidden mp-job-error" role="alert"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mp-job-form-actions">
+            <a href="#emplois" data-i18n="job_cancel">Annuler</a>
+            <button id="ja-submit" type="submit" class="mp-job-submit"><i data-lucide="send" aria-hidden="true"></i><span data-i18n="job_send">Envoyer ma candidature</span></button>
+          </div>
+          <p id="ja-feedback" class="hidden mp-job-feedback" tabindex="-1" role="status"></p>
+        </form>
+      </div>
+    </div>
+
+    <div id="detail-not-found" class="hidden mp-detail-not-found">
+      <h1 id="detail-not-found-title" tabindex="-1" class="font-editorial" data-i18n="detail_missing">Cette page n'est pas disponible.</h1>
+      <a href="#top" class="mp-back-link"><i data-lucide="arrow-left" aria-hidden="true"></i><span data-i18n="detail_home">Accueil</span></a>
+    </div>
+  </main>
+  <footer class="bg-un-900 text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left space-y-2">
+        <div class="inline-flex items-center bg-white rounded-xl px-3 py-1.5 shadow-sm">
+          <img src="assets/mediapopuli_logo_full.png" alt="Logo officiel MediaPopuli" class="h-7 w-auto object-contain" />
+        </div>
+        <p class="text-un-200 text-xs">Développement local au Sénégal • Reportages audiovisuels &amp; écrits</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="https://www.facebook.com/share/v/1A2N9XRL4Q/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="w-10 h-10 rounded-full bg-un-800 hover:bg-un-500 flex items-center justify-center transition-colors"><i data-lucide="facebook" class="w-5 h-5"></i></a>
+        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full bg-un-800 hover:bg-un-500 flex items-center justify-center transition-colors"><i data-lucide="instagram" class="w-5 h-5"></i></a>
+        <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" class="w-10 h-10 rounded-full bg-un-800 hover:bg-un-500 flex items-center justify-center transition-colors"><i data-lucide="twitter" class="w-5 h-5"></i></a>
+        <a href="https://youtu.be/FoQDtAmiMmM?feature=shared" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-10 h-10 rounded-full bg-un-800 hover:bg-un-500 flex items-center justify-center transition-colors"><i data-lucide="youtube" class="w-5 h-5"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <nav aria-label="Navigation mobile" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-un-100 px-2 py-1.5 flex items-center justify-around shadow-[0_-4px_16px_rgba(0,0,0,0.06)]">
+    <a href="#reportages" class="flex flex-col items-center justify-center min-h-[44px] px-3 text-[11px] font-medium text-slate-700">
+      <i data-lucide="newspaper" class="w-4 h-4 mb-0.5"></i>
+      <span data-i18n="nav_reports">Reportages</span>
+    </a>
+    <a href="#reseaux" class="flex flex-col items-center justify-center min-h-[44px] px-3 text-[11px] font-medium text-slate-700">
+      <i data-lucide="share-2" class="w-4 h-4 mb-0.5"></i>
+      <span data-i18n="mob_social">Réseaux</span>
+    </a>
+    <a href="#production" class="flex flex-col items-center justify-center min-h-[44px] px-3 text-[11px] font-medium text-slate-700">
+      <i data-lucide="video" class="w-4 h-4 mb-0.5"></i>
+      <span data-i18n="nav_prod">Commander</span>
+    </a>
+    <button id="mob-donate-btn" type="button" class="flex flex-col items-center justify-center min-h-[44px] px-3 text-[11px] font-medium text-un-600">
+      <i data-lucide="heart" class="w-4 h-4 mb-0.5"></i>
+      <span data-i18n="btn_donate_discreet">Soutenir</span>
+    </button>
+  </nav>
+
+  <!-- Radio Communautaire Pop-Up & Floating Character Launcher -->
+  <button id="radio-launcher-btn" type="button" aria-expanded="false" aria-controls="radio-popup" aria-label="Radio Communautaire" class="fixed bottom-20 md:bottom-6 right-4 md:right-6 z-40 group flex items-center gap-2.5 bg-white border-2 border-un-500 rounded-full p-1.5 pr-4 shadow-xl hover:shadow-2xl transition-all">
+    <span class="relative w-12 h-12 rounded-full overflow-hidden border border-un-200 bg-un-50 shrink-0">
+      <img src="assets/watermarked_img_10077406537374677797.webp" alt="Animateur Radio Communautaire" class="w-full h-full object-cover" />
+    </span>
+    <div class="text-left leading-tight">
+      <span class="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-un-600">
+        <span class="w-2 h-2 rounded-full bg-un-500 animate-pulse"></span>
+        <span data-i18n="radio_live">RADIO</span>
+      </span>
+      <span data-i18n="radio_title" class="text-xs font-bold text-un-900 block">Radio Communautaire</span>
+    </div>
+  </button>
+
+  <div id="radio-popup" class="hidden fixed bottom-36 md:bottom-24 right-4 md:right-6 z-50 w-[calc(100vw-2rem)] max-w-sm bg-white rounded-2xl border-2 border-un-500 shadow-2xl overflow-hidden">
+    <div class="bg-un-500 text-white px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full animate-pulse" style="background-color:#f38a0d;"></span>
+        <span data-i18n="radio_popup_head" class="text-xs font-bold uppercase tracking-wider">Radio Communautaire • Mediapopuli</span>
+      </div>
+      <button id="close-radio-popup" type="button" class="p-1 rounded-lg hover:bg-un-600 text-white" aria-label="Fermer">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+    <div class="p-4 space-y-3.5">
+      <div class="flex items-center gap-3.5">
+        <img src="assets/watermarked_img_10077406537374677797.webp" alt="Animateur micro et casque" class="w-20 h-20 rounded-xl object-cover border border-un-200 bg-un-50 shrink-0" />
+        <div class="min-w-0 flex-1 space-y-1">
+          <div data-i18n="radio_prog_label" class="text-[11px] font-bold uppercase text-un-600">Émissions</div>
+          <select id="radio-station" class="w-full px-2.5 py-1.5 rounded-lg border border-un-200 bg-un-50/60 text-xs font-semibold text-un-900"></select>
+          <div class="flex items-center gap-2 pt-1">
+            <button id="radio-play-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-un-500 hover:bg-un-600 text-white text-xs font-semibold transition-colors">
+              <i data-lucide="play" class="w-3.5 h-3.5"></i>
+              <span id="radio-play-label" data-i18n="radio_listen">Écouter</span>
+            </button>
+            <span id="radio-eq" class="hidden items-end gap-0.5 h-4">
+              <span class="w-1 bg-un-500 rounded-full animate-bounce h-2"></span>
+              <span class="w-1 bg-un-500 rounded-full animate-bounce h-4"></span>
+              <span class="w-1 bg-un-500 rounded-full animate-bounce h-3"></span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <form id="radio-question-form" class="flex gap-2 pt-2 border-t border-un-100">
+        <input id="radio-question-input" type="text" required placeholder="Poser une question à l'antenne..." class="flex-1 px-3 py-2 rounded-xl border border-un-200 text-xs focus:outline-none focus:ring-2 focus:ring-un-500" />
+        <button type="submit" class="px-3 py-2 rounded-xl bg-un-800 hover:bg-un-900 text-white text-xs font-semibold shrink-0" data-i18n="radio_send">Envoyer</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Discreet Donation (no donor amounts shown publicly) -->
+  <div id="donate-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-un-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-un-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-un-900" data-i18n="don_modal_title">Soutenir Mediapopuli</h3>
+          <p class="text-xs text-slate-500" data-i18n="don_modal_sub">Contribution libre et confidentielle en faveur du journalisme local.</p>
+        </div>
+        <button id="close-donate-modal" type="button" class="p-1.5 rounded-lg hover:bg-un-50 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="donate-form" class="space-y-3.5">
+        <p class="mp-preview-note" data-preview-note="form">Maquette : les informations saisies ne sont ni envoyées ni enregistrées. Utilisez uniquement des données fictives.</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-amt="5000" class="don-amt-btn py-2 rounded-xl border border-un-200 text-xs font-semibold text-un-900 hover:bg-un-50">5 000 FCFA</button>
+          <button type="button" data-amt="15000" class="don-amt-btn py-2 rounded-xl border border-un-500 bg-un-500 text-white text-xs font-semibold">15 000 FCFA</button>
+          <button type="button" data-amt="35000" class="don-amt-btn py-2 rounded-xl border border-un-200 text-xs font-semibold text-un-900 hover:bg-un-50">35 000 FCFA</button>
+        </div>
+        <input id="don-custom" type="number" min="500" placeholder="Autre montant (FCFA)..." class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm" />
+        <select id="don-method" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 bg-white text-sm">
+          <option value="Wave">Wave</option>
+          <option value="Orange Money">Orange Money</option>
+          <option value="Carte Visa">Carte Visa</option>
+        </select>
+        <input id="don-email" type="email" required placeholder="Votre e-mail (reçu privé)" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm" />
+        <button type="submit" class="w-full py-3 rounded-xl bg-un-500 hover:bg-un-600 text-white font-semibold text-sm" data-i18n="don_confirm">Vérifier ma contribution</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Paid Ad Campaign Booking (Carte Visa, Wave, Orange Money) -->
+  <div id="ad-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-un-200 space-y-4">
+      <div class="flex items-center justify-between border-b border-un-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-un-900" data-i18n="ad_modal_title">Diffuser une campagne publicitaire</h3>
+          <p class="text-xs text-slate-500">Modes de paiement prévus : Carte Visa, Wave ou Orange Money.</p>
+        </div>
+        <button id="close-ad-modal" type="button" class="p-1.5 rounded-lg hover:bg-un-50 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="ad-booking-form" class="space-y-3">
+        <p class="mp-preview-note" data-preview-note="form">Maquette : les informations saisies ne sont ni envoyées ni enregistrées. Utilisez uniquement des données fictives.</p>
+        <input id="ad-in-org" type="text" required placeholder="Nom de l'organisation / ONG" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm" />
+        <input id="ad-in-title" type="text" required placeholder="Titre de votre campagne" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm" />
+        <input id="ad-in-url" type="url" placeholder="Lien de destination (https://...)" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm" />
+        <div>
+          <label class="block text-xs font-semibold text-un-900 mb-1">Image illustrative de la campagne (JPG/PNG)</label>
+          <input id="ad-in-img" type="file" accept="image/*" class="w-full text-xs text-slate-600 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-un-500 file:text-white file:font-semibold" />
+        </div>
+        <div class="grid sm:grid-cols-2 gap-2.5">
+          <select id="ad-in-pack" class="px-3 py-2.5 rounded-xl border border-un-200 bg-white text-sm">
+            <option value="295 000 FCFA">7 jours — 295 000 FCFA</option>
+            <option value="787 000 FCFA" selected>30 jours — 787 000 FCFA</option>
+          </select>
+          <select id="ad-in-pay" class="px-3 py-2.5 rounded-xl border border-un-200 bg-white text-sm">
+            <option value="Carte Visa">Carte Visa</option>
+            <option value="Wave">Wave</option>
+            <option value="Orange Money">Orange Money</option>
+          </select>
+        </div>
+        <div class="mp-preview-note" data-preview-note="payment">Le paiement sécurisé sera disponible après intégration du prestataire. Ne saisissez aucune donnée bancaire.</div>
+        <p class="text-[10px] text-slate-500 leading-snug">Version de démonstration : aucune campagne ni transaction réelle. Contact commercial : <span class="font-semibold text-un-700">redactionmediapopuli@gmail.com</span></p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-un-500 hover:bg-un-600 text-white font-semibold text-sm">Vérifier ma demande</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Téléchargement Base de Données (Contrepartie Prénom, Nom, E-mail & Centres d'intérêt) -->
+  <div id="db-dl-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-un-200 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-un-100 pb-3">
+        <div>
+          <h3 class="text-lg font-bold text-un-900" data-i18n="db_modal_title">Télécharger la base de données</h3>
+          <p class="text-xs text-slate-500" data-i18n="db_modal_sub">Renseignez vos informations pour accéder au fichier CSV complet des 14 régions du Sénégal.</p>
+        </div>
+        <button id="close-db-dl-modal" type="button" class="p-1.5 rounded-lg hover:bg-un-50 text-slate-500" aria-label="Fermer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="db-dl-form" class="space-y-3">
+        <p class="mp-preview-note" data-preview-note="form">Maquette : les informations saisies ne sont ni envoyées ni enregistrées. Utilisez uniquement des données fictives.</p>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="dl-firstname" class="block text-xs font-semibold text-un-900 mb-1" data-i18n="lbl_firstname">Prénom</label>
+            <input id="dl-firstname" type="text" required placeholder="Votre prénom" class="w-full px-3 py-2 rounded-xl border border-un-200 text-sm focus:outline-none focus:ring-2 focus:ring-un-500" />
+          </div>
+          <div>
+            <label for="dl-lastname" class="block text-xs font-semibold text-un-900 mb-1" data-i18n="lbl_lastname">Nom</label>
+            <input id="dl-lastname" type="text" required placeholder="Votre nom" class="w-full px-3 py-2 rounded-xl border border-un-200 text-sm focus:outline-none focus:ring-2 focus:ring-un-500" />
+          </div>
+        </div>
+        <div>
+          <label for="dl-email" class="block text-xs font-semibold text-un-900 mb-1" data-i18n="lbl_email">E-mail</label>
+          <input id="dl-email" type="email" required placeholder="prenom.nom@organisation.org" class="w-full px-3 py-2 rounded-xl border border-un-200 text-sm focus:outline-none focus:ring-2 focus:ring-un-500" />
+        </div>
+        <div>
+          <label for="dl-interest" class="block text-xs font-semibold text-un-900 mb-1" data-i18n="lbl_interest">Profil / Objectif principal</label>
+          <select id="dl-interest" required class="w-full px-3 py-2 rounded-xl border border-un-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-un-500">
+            <option value="">Sélectionnez votre objectif...</option>
+            <option value="Recherche & Études de cas">Recherche &amp; Études de cas</option>
+            <option value="Suivi-évaluation (ONG / Projet)">Suivi-évaluation (ONG / Projet)</option>
+            <option value="Partenariat & Financement">Partenariat &amp; Financement</option>
+            <option value="Action publique & Gouvernance locale">Action publique &amp; Gouvernance locale</option>
+            <option value="Journalisme & Plaidoyer">Journalisme &amp; Plaidoyer</option>
+          </select>
+        </div>
+        <div>
+          <div class="block text-xs font-semibold text-un-900 mb-1.5" data-i18n="db_interests_lbl">Centres d'intérêt thématiques</div>
+          <div id="dl-themes-grid" class="grid grid-cols-2 gap-1.5 text-[11px]">
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Genre" class="accent-un-500" /> <span>Genre</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Agriculture & Économie sociale" class="accent-un-500" /> <span>Agriculture &amp; ESS</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Santé" class="accent-un-500" /> <span>Santé</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Éducation et Formation" class="accent-un-500" /> <span>Éducation</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Droits humains" class="accent-un-500" /> <span>Droits humains</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Handicap" class="accent-un-500" /> <span>Handicap</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Gouvernance locale" class="accent-un-500" /> <span>Gouvernance locale</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Accès à l'eau" class="accent-un-500" /> <span>Accès à l'eau</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Conflits et post-conflit" class="accent-un-500" /> <span>Conflits &amp; post-conflit</span></label>
+            <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-un-100 bg-un-50/50 cursor-pointer hover:bg-un-50"><input type="checkbox" name="dl_themes" value="Tourisme et culture" class="accent-un-500" /> <span>Tourisme &amp; culture</span></label>
+          </div>
+          <p id="dl-themes-err" class="hidden text-[11px] text-un-800 font-semibold mt-1">Veuillez cocher au moins un centre d'intérêt.</p>
+        </div>
+        <div id="dl-pdf-scope-box" class="hidden p-3 rounded-xl bg-un-50 border border-un-200 space-y-2">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-un-800">Contenu ciblé du PDF « Bonne pratique »</div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label for="dl-pdf-region" class="block text-[10px] font-semibold text-un-700 mb-0.5">Région</label>
+              <select id="dl-pdf-region" class="w-full px-2 py-1.5 rounded-lg border border-un-200 bg-white text-xs font-medium"></select>
+            </div>
+            <div>
+              <label for="dl-pdf-theme" class="block text-[10px] font-semibold text-un-700 mb-0.5">Thématique</label>
+              <select id="dl-pdf-theme" class="w-full px-2 py-1.5 rounded-lg border border-un-200 bg-white text-xs font-medium">
+                <option value="all">Toutes</option>
+                <option value="Genre">Genre</option>
+                <option value="Agriculture & Économie sociale">Agriculture &amp; ESS</option>
+                <option value="Santé">Santé</option>
+                <option value="Éducation et Formation">Éducation et Formation</option>
+                <option value="Droits humains">Droits humains</option>
+                <option value="Handicap">Handicap</option>
+                <option value="Gouvernance locale">Gouvernance locale</option>
+            <option value="Accès à l'eau">Accès à l'eau</option>
+            <option value="Conflits et post-conflit">Conflits et post-conflit</option>
+            <option value="Tourisme et culture">Tourisme et culture</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <button id="dl-submit-btn" type="submit" class="w-full py-3 rounded-xl bg-un-500 hover:bg-un-600 text-white font-semibold text-sm flex items-center justify-center gap-2">
+          <i data-lucide="download" class="w-4 h-4"></i>
+          <span data-i18n="db_btn_submit">Valider &amp; Télécharger (CSV)</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Institutional Brief -->
+  <div id="brief-modal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-un-200 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-bold text-un-900">Demande de production</h3>
+        <button id="close-brief-modal" type="button" class="p-1.5 rounded-lg hover:bg-un-50 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="brief-summary-box" class="p-3.5 rounded-xl bg-un-50 border border-un-100 text-xs text-un-900 space-y-1"></div>
+      <form id="brief-form" class="space-y-3">
+        <p class="mp-preview-note" data-preview-note="form">Maquette : les informations saisies ne sont ni envoyées ni enregistrées. Utilisez uniquement des données fictives.</p>
+        <input id="org-name" type="text" required placeholder="Institution / ONG" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm" />
+        <input id="org-email" type="email" required placeholder="E-mail professionnel" class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm" />
+        <textarea id="org-notes" rows="3" placeholder="Précisions sur votre projet..." class="w-full px-3.5 py-2.5 rounded-xl border border-un-200 text-sm"></textarea>
+        <button type="submit" class="w-full py-3 rounded-xl bg-un-500 hover:bg-un-600 text-white font-semibold text-sm">Envoyer la demande</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
