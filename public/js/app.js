@@ -1,6 +1,9 @@
 // Protection des contenus pilotés depuis le CRM.
 function mpEscape(value) { return String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function mpSafeUrl(value) { const v=String(value??''); return (/^https:\/\/[^\s"'<>]+$/i.test(v)||/^\/?assets\/[a-zA-Z0-9._/-]+$/.test(v)||/^#[a-zA-Z0-9/_-]+$/.test(v))?v:''; }
+function mpImageUrl(value) { const v=String(value??'');return /^\/api\/media\/[a-f0-9-]{36}$/i.test(v)?v:mpSafeUrl(v); }
+function mpImageAttr(value){return mpEscape(mpImageUrl(value));}
+function mpOptionalImage(anchor,id,url,alt){if(!anchor)return;let img=document.getElementById(id);if(!img){img=document.createElement('img');img.id=id;img.className='mp-optional-image';img.loading='lazy';anchor.insertAdjacentElement('afterend',img);}const src=mpImageUrl(url);img.hidden=!src;if(src){img.src=src;img.alt=alt||'';}else img.removeAttribute('src');}
 function mpAttr(value) { return mpEscape(mpSafeUrl(value)); }
 let mpApplicationsEnabled=false;
 let mpContactsEnabled=false;
@@ -217,9 +220,13 @@ const I18N = {
   }
 };
 
+I18N.fr.nav_admin = 'Administration';
 Object.assign(I18N.fr, {hero_desc: "Mediapopuli produit des contenus éditoriaux pour les institutions de développement international, les ONG et les organismes étatiques, en intégrant les données socio-économiques, environnementales, sanitaires, éducatives, démographiques, agricoles et de politique & gouvernance locale."});
+I18N.en.nav_admin = 'Administration';
 Object.assign(I18N.en, {hero_desc: "Mediapopuli produces editorial content for international development institutions, NGOs and government bodies, integrating socioeconomic, environmental, health, education, demographic, agricultural, policy and local governance data."});
+I18N.ar.nav_admin = 'الإدارة';
 Object.assign(I18N.ar, {hero_desc: "تنتج ميديا بوبولي محتوى تحريرياً لمؤسسات التنمية الدولية والمنظمات غير الحكومية والهيئات الحكومية، مع دمج البيانات الاجتماعية والاقتصادية والبيئية والصحية والتعليمية والديموغرافية والزراعية وبيانات السياسات والحوكمة المحلية."});
+I18N.es.nav_admin = 'Administración';
 Object.assign(I18N.es, {hero_desc: "Mediapopuli produce contenidos editoriales para instituciones de desarrollo internacional, ONG y organismos estatales, integrando datos socioeconómicos, ambientales, sanitarios, educativos, demográficos, agrícolas, de políticas y de gobernanza local."});
 Object.assign(I18N.fr, {"job_cv_choose": "Choisir un fichier", "detail_home": "Accueil", "detail_video_missing": "La vidéo de ce reportage n'est pas encore disponible.", "detail_back_reports": "Tous les reportages", "detail_missing": "Cette page n'est pas disponible.", "job_apply_title": "Candidature", "job_summary": "L'offre d'emploi", "job_location": "Lieu", "job_contract": "Type de contrat", "job_sector": "Thématique", "job_deadline": "Échéance", "job_original": "Voir l’annonce originale", "job_back": "Toutes les offres", "job_form_title": "Votre candidature", "job_required": "Les champs marqués d'un * sont obligatoires.", "job_phone": "Téléphone", "job_region": "Ville / Région de résidence", "job_profile": "Profil / domaine professionnel", "job_message": "Motivations / message", "job_cv": "Curriculum vitae (CV)", "job_optional": "facultatif", "job_cv_help": "Formats PDF, DOC et DOCX. 10 Mo maximum.", "job_cv_remove": "Retirer", "job_cancel": "Annuler", "job_send": "Envoyer ma candidature", "job_cv_type": "Format non accepté. Choisissez un fichier PDF, DOC ou DOCX.", "job_cv_size": "Ce fichier dépasse 10 Mo. Sélectionnez un fichier plus léger.", "job_cv_empty": "Le fichier est vide.", "job_demo_ok": "Formulaire vérifié en mode maquette : aucune candidature, donnée ou pièce jointe n'a été envoyée."});
 Object.assign(I18N.en, {"job_cv_choose": "Choose a file", "detail_home": "Home", "detail_video_missing": "The video for this report is not yet available.", "detail_back_reports": "All reports", "detail_missing": "This page is not available.", "job_apply_title": "Application", "job_summary": "Job opportunity", "job_location": "Location", "job_contract": "Contract type", "job_sector": "Topic", "job_deadline": "Deadline", "job_original": "View original listing", "job_back": "All vacancies", "job_form_title": "Your application", "job_required": "Fields marked * are required.", "job_phone": "Phone", "job_region": "City / region of residence", "job_profile": "Professional profile / field", "job_message": "Motivation / message", "job_cv": "CV / résumé", "job_optional": "optional", "job_cv_help": "PDF, DOC and DOCX formats. Maximum 10 MB.", "job_cv_remove": "Remove", "job_cancel": "Cancel", "job_send": "Submit my application", "job_cv_type": "Unsupported type. Choose a PDF, DOC or DOCX file.", "job_cv_size": "This file exceeds 10 MB. Choose a smaller file.", "job_cv_empty": "The file is empty.", "job_demo_ok": "Preview form validated: no application, information or attachment was sent."});
@@ -311,7 +318,7 @@ function renderAdBanner() {
   if (!item) return;
   document.getElementById('ad-org').textContent = item.org;
   document.getElementById('ad-title').textContent = item.title;
-  document.getElementById('ad-img').src = mpSafeUrl(item.image);
+  document.getElementById('ad-img').src = mpImageUrl(item.image);
   const link = document.getElementById('ad-cta-link');
   link.href = mpSafeUrl(item.url)||'#production';
   if (item.url.startsWith('http')) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
@@ -447,7 +454,7 @@ function renderReports() {
       <article class="bg-white rounded-2xl border border-un-100 overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow">
         <div>
           <div class="relative">
-            <img src="${mpAttr(r.image)}" alt="${mpEscape(r.title)}" loading="lazy" decoding="async" class="w-full h-44 object-cover" />
+            <img src="${mpImageAttr(r.image)}" alt="${mpEscape(r.title)}" loading="lazy" decoding="async" class="w-full h-44 object-cover" />
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-un-900 text-[11px] font-semibold shadow-sm">${mpEscape(r.theme)}</span>
             <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-full ${isAV ? 'bg-un-500 text-white' : 'bg-un-900/85 text-white'} text-[11px] font-semibold flex items-center gap-1">
               <i data-lucide="${isAV ? 'video' : 'file-text'}" class="w-3 h-3"></i>${mpEscape(r.format)}
@@ -494,7 +501,7 @@ function renderSocialFeed() {
     <a href="${mpAttr(p.url)}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-2xl border border-un-200 overflow-hidden hover:shadow-md transition-all flex flex-col justify-between">
       <div>
         <div class="relative">
-          <img src="${mpAttr(p.image)}" alt="${mpEscape(p.title)}" loading="lazy" decoding="async" class="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+          <img src="${mpImageAttr(p.image)}" alt="${mpEscape(p.title)}" loading="lazy" decoding="async" class="w-full h-44 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
           <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-un-500 text-white text-[11px] font-semibold flex items-center gap-1 shadow">
             <i data-lucide="${mpEscape(p.icon || 'facebook')}" class="w-3 h-3"></i>${mpEscape(p.type)}
           </span>
@@ -564,9 +571,11 @@ let radioPlaying = false;
 let audioCtx = null;
 let customAudioEl = null;
 
+function updateRadioCover(){const p=state.radioPrograms[Number(document.getElementById('radio-station').value)||0];mpOptionalImage(document.getElementById('radio-station'),'mp-radio-cover',p?.image,p?.title);}
 function renderRadioStations() {
   const sel = document.getElementById('radio-station');
   sel.innerHTML = state.radioPrograms.map((p, idx) => `<option value="${idx}">${mpEscape(p.title)}</option>`).join('');
+  updateRadioCover();
 }
 
 function toggleRadioPopup(show) {
@@ -604,7 +613,7 @@ document.getElementById('radio-play-btn').addEventListener('click', async () => 
     audio.addEventListener('ended', stopRadio, {once:true});
   } catch { stopRadio(); showToast(mpText('radioUnavailable')); }
 });
-document.getElementById('radio-station').addEventListener('change', stopRadio);
+document.getElementById('radio-station').addEventListener('change', ()=>{stopRadio();updateRadioCover();});
 document.getElementById('radio-question-form').addEventListener('submit', previewSubmit);
 
 let heroVideoUrl = 'https://www.youtube.com/embed/FoQDtAmiMmM?autoplay=1&rel=0';
@@ -718,7 +727,7 @@ function renderTweets() {
     <a href="${mpAttr(t.url)}" target="_blank" rel="noopener noreferrer" class="group bg-white rounded-xl border border-un-100 overflow-hidden hover:border-un-400 hover:shadow-sm transition-all flex flex-col justify-between">
       <div>
         <div class="relative overflow-hidden">
-          <img src="${mpAttr(t.image)}" alt="Tweet Mediapopuli" loading="lazy" decoding="async" class="w-full h-36 object-cover group-hover:scale-[1.03] transition-transform duration-300" />
+          <img src="${mpImageAttr(t.image)}" alt="Tweet Mediapopuli" loading="lazy" decoding="async" class="w-full h-36 object-cover group-hover:scale-[1.03] transition-transform duration-300" />
           <span class="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/95 text-un-500 flex items-center justify-center shadow-sm">
             <i data-lucide="twitter" class="w-3.5 h-3.5"></i>
           </span>
@@ -1212,6 +1221,7 @@ function renderRegionDetail(reg, keepOrgSelection) {
   const prep = targetOrgs.reduce((a, o) => a + (Number(o.prep) || 0), 0);
 
   document.getElementById('map-detail-name').textContent = reg.name;
+  mpOptionalImage(document.getElementById('map-detail-name'),'mp-region-cover',focusedOrg?.image||reg.image,focusedOrg?.name||reg.name);
   const uniqueThemes = [...new Set(targetOrgs.map(o => o.theme))];
   document.getElementById('map-detail-theme').textContent = uniqueThemes.length === 1 ? uniqueThemes[0] : `${uniqueThemes.length} thématiques`;
   document.getElementById('map-detail-status').textContent = targetOrgs.length ? statusSummaryText(ong, don, prep) : 'Aucun résultat';
@@ -1590,6 +1600,7 @@ function renderJobs() {
   grid.innerHTML = list.map(j => `
     <article class="bg-un-50/40 rounded-2xl border border-un-100 p-4 flex flex-col justify-between gap-3 hover:border-un-500 transition-colors">
       <div class="space-y-2">
+        ${mpImageUrl(j.image)?`<img class="mp-job-cover" src="${mpImageAttr(j.image)}" alt="${mpEscape(j.title)}" loading="lazy"/>`:''}
         <div class="flex items-center justify-between gap-2">
           <span class="px-2 py-0.5 rounded-full bg-un-100 text-un-800 text-[10px] font-bold">${mpEscape(j.theme)}</span>
           <span class="text-[10px] font-bold uppercase text-un-600">${mpEscape(j.contract)}</span>
@@ -1790,9 +1801,9 @@ function renderReportPage(report){
   const media=document.getElementById('report-detail-media');
   media.replaceChildren();
   if(report.videoUrl){
-    const video=document.createElement('video');video.src=mpSafeUrl(report.videoUrl);video.controls=true;video.playsInline=true;video.poster=mpSafeUrl(report.image);video.preload='metadata';media.append(video);
+    const video=document.createElement('video');video.src=mpSafeUrl(report.videoUrl);video.controls=true;video.playsInline=true;video.poster=mpImageUrl(report.image);video.preload='metadata';media.append(video);
   }else if(report.image){
-    const img=document.createElement('img');img.src=mpSafeUrl(report.image);img.alt=report.title;img.decoding='async';media.append(img);
+    const img=document.createElement('img');img.src=mpImageUrl(report.image);img.alt=report.title;img.decoding='async';media.append(img);
   }
   document.getElementById('report-detail-figure').classList.toggle('hidden',!report.image&&!report.videoUrl&&report.format!=='Audiovisuel');
   document.getElementById('report-video-note').classList.toggle('hidden',!(report.format==='Audiovisuel'&&!report.videoUrl));
@@ -1807,6 +1818,7 @@ function renderJobPage(job){
   setDetailText('job-detail-contract',job.contract);
   setDetailText('job-detail-theme',job.theme);
   setDetailText('job-detail-deadline',job.deadline);
+  mpOptionalImage(document.getElementById('job-detail-org'),'mp-job-detail-cover',job.image,job.title);
   const desc=document.getElementById('job-detail-description');desc.textContent=job.description||'';desc.classList.toggle('hidden',!job.description);
   const source=document.getElementById('job-detail-external');
   const sourceUrl=mpSafeUrl(job.applyUrl||state.defaultJobsRedirectUrl||'');
@@ -1891,6 +1903,9 @@ async function mpLoadPublished(){
   const rates=items('rates').find(x=>x.id==='production');if(rates)for(const k of Object.keys(quoteRates))if(Number.isFinite(rates[k])&&rates[k]>=0)quoteRates[k]=rates[k];
   const cfg=items('settings').find(x=>x.id==='website');
   if(cfg){
+    if(mpImageUrl(cfg.heroImage))document.getElementById('hero-img-el').src=mpImageUrl(cfg.heroImage);
+    if(mpImageUrl(cfg.logo))document.querySelectorAll('[data-mp-logo]').forEach(img=>img.src=mpImageUrl(cfg.logo));
+    if(mpImageUrl(cfg.logoIcon)){document.querySelectorAll('[data-mp-logo-icon]').forEach(img=>img.src=mpImageUrl(cfg.logoIcon));document.querySelector('link[rel=icon]')?.setAttribute('href',mpImageUrl(cfg.logoIcon));}
     if(typeof cfg.heroTitle==='string'&&cfg.heroTitle)I18N.fr.hero_title=cfg.heroTitle;
     if(typeof cfg.heroDescription==='string'&&cfg.heroDescription)I18N.fr.hero_desc=cfg.heroDescription;
     if(/^https:\/\/www\.youtube\.com\/embed\//.test(cfg.heroVideo||''))heroVideoUrl=cfg.heroVideo;

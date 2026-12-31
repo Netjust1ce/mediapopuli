@@ -15,6 +15,7 @@ with sync_playwright() as p:
  errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.goto(base+'/',wait_until='domcontentloaded')
  page.locator('#reports-grid article').first.wait_for()
+ assert page.get_by_role('link',name='Administration').get_attribute('href')=='/admin'
  assert page.locator('#reports-grid article').count()==6
  page.get_by_role('button',name='Page 2',exact=True).click()
  assert page.locator('#reports-grid article').count()==1
@@ -47,6 +48,27 @@ with sync_playwright() as p:
  page.get_by_role('heading',name='Bonjour, Responsable').wait_for(timeout=60000)
  page.screenshot(path=str(root.parent/'crm-dashboard.png'))
  # Profile opens like a shopping-cart drawer and is keyboard dismissible.
+ page.get_by_role('heading',name='Services du site').wait_for()
+ assert page.get_by_role('link',name='Administration').count()==0
+ page.get_by_role('button',name='Notifications',exact=True).click()
+ page.get_by_role('dialog',name='Notifications').wait_for()
+ page.keyboard.press('Escape')
+ page.get_by_role('button',name='Messagerie',exact=True).click()
+ page.get_by_role('button',name='Nouveau message').click()
+ page.get_by_label('Destinataire').select_option('demo-editor')
+ page.get_by_label('Objet').fill('Message de test')
+ page.get_by_label('Message',exact=True).fill('Texte fictif')
+ page.get_by_role('button',name='Envoyer',exact=True).click()
+ page.get_by_text('Message de test',exact=True).wait_for()
+ page.get_by_role('button',name='Tâches & rédaction',exact=True).click()
+ page.get_by_role('button',name='Nouvelle tâche').click()
+ page.get_by_label('Titre',exact=True).fill('Tâche de test')
+ page.get_by_label('Responsable de la tâche').select_option('demo-editor')
+ page.get_by_role('button',name='Créer la tâche').click()
+ page.get_by_role('heading',name='Tâche de test').wait_for()
+ page.get_by_role('button',name='Médiathèque',exact=True).click()
+ page.get_by_role('heading',name='Médiathèque').wait_for()
+ page.get_by_role('button',name='Vue d’ensemble',exact=True).click()
  page.get_by_role('button',name='Ouvrir le menu du profil').click()
  drawer=page.get_by_role('dialog',name='Mon compte')
  drawer.wait_for()
@@ -59,6 +81,7 @@ with sync_playwright() as p:
  page.get_by_role('heading',name='Mon profil').wait_for()
  page.get_by_role('button',name='Reportages',exact=True).click()
  page.get_by_role('button',name='Modifier',exact=True).first.click()
+ page.locator('button',has_text='Importer une image').wait_for()
  page.locator('#field-title').fill('Titre corrigé dans une fiche existante')
  page.get_by_role('button',name='Enregistrer le brouillon').click()
  page.get_by_text('Brouillon enregistré (prévisualisation)').wait_for()

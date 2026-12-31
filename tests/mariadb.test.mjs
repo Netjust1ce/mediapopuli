@@ -22,6 +22,13 @@ test('MariaDB réelle via API : comptes, rôles, états, publication, confidenti
  const first=await pub();assert.equal(first.status,200);assert.equal(first.body.items.length,40)
  const owner=await auth({action:'bootstrap',display_name:'Propriétaire test',email:'owner@example.invalid',password:pass,token});assert.equal(owner.status,200,JSON.stringify(owner.body))
  assert.equal((await auth({action:'bootstrap',display_name:'Autre',email:'bad@example.invalid',password:pass,token})).status,409)
+ const team=(cookie,body)=>request('/api/team',{cookie,body})
+ assert.equal((await team(owner.cookie)).body.ready,false)
+ assert.equal((await team(owner.cookie,{action:'install'})).status,200)
+ assert.equal((await team(owner.cookie,{action:'install'})).status,200)
+ assert.equal((await team(owner.cookie)).body.ready,true)
+ assert.equal((await pub()).body.items.length,40)
+
  const create=async(role)=>{
   const result=await admin({action:'invite',role,email:role+'@example.invalid',display_name:role},owner.cookie)
   assert.equal(result.status,200,JSON.stringify(result.body))
@@ -31,16 +38,53 @@ test('MariaDB réelle via API : comptes, rôles, états, publication, confidenti
   return account.cookie
  }
  const editor=await create('editor'),reviewer=await create('reviewer'),reader=await create('reader'),recruiter=await create('recruiter')
+ const editorMember=(await get(editor)).body.profile.user_id
+ const ownerMember=(await get(owner.cookie)).body.profile.user_id
+ assert.equal((await team(reader,{action:'install'})).status,403)
+ const sent=await team(owner.cookie,{action:'message',recipient:editorMember,subject:'Consigne test',body:'Message fictif privé'})
+ assert.equal(sent.status,200,JSON.stringify(sent.body))
+ const receiver=await team(editor)
+ assert(receiver.body.messages.some(m=>m.id===sent.body.id&&m.body==='Message fictif privé'))
+ assert(receiver.body.notices.some(n=>n.kind==='message'&&n.entity_id===sent.body.id&&!n.read))
+ assert(!(await team(reviewer)).body.messages.some(m=>m.id===sent.body.id))
+ assert.equal((await team(editor,{action:'message_read',id:sent.body.id})).status,200)
+ assert((await team(editor)).body.messages.find(m=>m.id===sent.body.id).read_at)
+ assert((await team(editor)).body.notices.find(n=>n.entity_id===sent.body.id).read)
+ const createTask=await team(owner.cookie,{action:'task_create',title:'Rédiger une fiche fictive',description:'Instructions de test',assignee:editorMember,priority:'high',due_date:'2027-01-15'})
+ assert.equal(createTask.status,200,JSON.stringify(createTask.body))
+ let task=(await team(editor)).body.tasks.find(t=>t.id===createTask.body.id)
+ assert(task);assert(!(await team(reader)).body.tasks.some(t=>t.id===task.id))
+ assert.equal((await team(editor,{action:'task_status',id:task.id,version:task.version,status:'done'})).status,403)
+ assert.equal((await team(editor,{action:'task_status',id:task.id,version:task.version,status:'review'})).status,200)
+ task=(await team(owner.cookie)).body.tasks.find(t=>t.id===task.id)
+ assert.equal(task.status,'review')
+ const taskUpdate={action:'task_edit',id:task.id,version:task.version,title:'Consigne corrigée',description:'Nouvelle consigne',assignee:editorMember,priority:'urgent',due_date:'2027-01-16'}
+ assert.equal((await team(editor,taskUpdate)).status,403)
+ assert.equal((await team(owner.cookie,taskUpdate)).status,200)
+ task=(await team(editor)).body.tasks.find(t=>t.id===task.id);assert.equal(task.title,'Consigne corrigée')
+ assert.equal((await team(owner.cookie,{action:'task_status',id:task.id,version:task.version,status:'done'})).status,200)
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jhKgAAAAASUVORK5CYII=','base64')
+ const upload=async(cookie,purpose,bytes=png)=>{const r=await fetch(base+'/api/media',{method:'POST',headers:{Cookie:cookie,Origin:base,'Content-Type':'image/png','X-MP-Purpose':purpose,'X-MP-Filename':'image-test.png'},body:bytes});return {status:r.status,body:await r.json()}}
+ const photo=await upload(reader,'avatar');assert.equal(photo.status,201,JSON.stringify(photo.body))
+ assert.equal((await request(photo.body.url)).status,404)
+ assert.equal((await request(photo.body.url,{cookie:editor})).status,200)
+ assert.equal((await upload(reader,'content')).status,403)
+ assert.equal((await upload(owner.cookie,'content',Buffer.from('<html>fake</html>'))).status,400)
+ const media=await upload(owner.cookie,'content');assert.equal(media.status,201,JSON.stringify(media.body))
+ assert.equal((await request(media.body.url)).status,404)
+ assert.equal((await request(media.body.url,{cookie:owner.cookie})).status,200)
  const ed=await get(editor);assert.equal(ed.status,200,JSON.stringify(ed.body));assert.equal(ed.body.content.length,0);assert.equal(ed.body.inbox.length,0);assert.equal(ed.body.staff.length,1)
  assert(!Object.hasOwn(ed.body.staff[0],'password_hash'))
  // An original published item must be editable without deleting its live version.
  const imported=(await get(owner.cookie)).body.content.find(x=>x.kind==='reports'&&x.status==='published')
  assert(imported)
- const editBody={action:'save',kind:'reports',id:imported.id,version:imported.version,position:imported.position,payload:{...imported.payload,title:'Titre corrigé du contenu initial'}}
+ const editBody={action:'save',kind:'reports',id:imported.id,version:imported.version,position:imported.position,payload:{...imported.payload,title:'Titre corrigé du contenu initial',image:media.body.url}}
  const draft=await admin(editBody,owner.cookie);assert.equal(draft.status,200,JSON.stringify(draft.body));assert.equal(draft.body.record.status,'draft')
  assert.equal((await pub()).body.items.find(x=>x.slug===imported.slug).payload.title,imported.payload.title)
+ assert.equal((await request(media.body.url)).status,404)
  const live=await admin({...editBody,version:draft.body.record.version,publish:true},reviewer);assert.equal(live.status,200,JSON.stringify(live.body));assert.equal(live.body.record.status,'published')
  assert.equal((await pub()).body.items.find(x=>x.slug===imported.slug).payload.title,editBody.payload.title)
+ assert.equal((await request(media.body.url)).status,200)
  assert.equal((await pub()).body.items.length,40)
  const editorId=(await get(editor)).body.profile.user_id
  const assigned=await admin({action:'assign',kind:'reports',id:imported.id,version:live.body.record.version,owner_id:editorId},reviewer)
@@ -49,6 +93,13 @@ test('MariaDB réelle via API : comptes, rôles, états, publication, confidenti
  const editorDraft=await admin({...editBody,version:assigned.body.record.version,payload:{...editBody.payload,title:'Proposition privée du rédacteur'}},editor)
  assert.equal(editorDraft.status,200,JSON.stringify(editorDraft.body));assert.equal(editorDraft.body.record.status,'draft')
  assert.equal((await pub()).body.items.find(x=>x.slug===imported.slug).payload.title,editBody.payload.title)
+ const secondImported=(await get(owner.cookie)).body.content.find(x=>x.kind==='reports'&&x.status==='published'&&x.id!==imported.id&&x.owner_id===null)
+ assert(secondImported)
+ const linked=await team(owner.cookie,{action:'task_create',title:'Suivi éditorial',description:'Fiche liée',assignee:editorMember,content_id:secondImported.id,assign_content:true,priority:'normal'})
+ assert.equal(linked.status,200,JSON.stringify(linked.body))
+ assert((await get(editor)).body.content.some(x=>x.id===secondImported.id))
+ assert((await team(editor)).body.tasks.some(x=>x.id===linked.body.id&&x.content_id===secondImported.id))
+ assert.equal((await pub()).body.items.length,40)
  const payload={title:'Reportage de test',theme:'Santé',format:'Écrit',region:'Dakar',readTime:'5 min',excerpt:'Fiche fictive',body:['Test'],image:'',videoUrl:''}
  const save=await admin({action:'save',kind:'reports',payload,position:123},editor);assert.equal(save.status,200,JSON.stringify(save.body))
  let c=save.body.record
@@ -79,6 +130,15 @@ test('MariaDB réelle via API : comptes, rôles, états, publication, confidenti
  assert.equal((await get(undefined,'?download='+i.id)).status,401)
  const contact=await request('/api/public/requests',{body:{kind:'radio_question',message:'Question fictive',consent:true}});assert.equal(contact.status,201,JSON.stringify(contact.body))
  assert.equal((await get(recruiter)).body.inbox.length,1)
+ const ownerNotice=(await team(owner.cookie)).body.notices.find(n=>n.kind==='inbox:radio_question')
+ assert(ownerNotice&&!ownerNotice.read)
+ assert(!(await team(reader)).body.notices.some(n=>n.key===ownerNotice.key))
+ assert.equal((await team(owner.cookie,{action:'notice_read',keys:[ownerNotice.key]})).status,200)
+ assert((await team(owner.cookie)).body.notices.find(n=>n.key===ownerNotice.key).read)
+ const journal=await request('/api/team?audit=1',{cookie:owner.cookie});assert.equal(journal.status,200)
+ assert(journal.body.records.some(a=>a.entity==='content'&&a.action==='save'&&Array.isArray(a.details.changed)))
+ assert.equal((await request('/api/team?audit=1',{cookie:editor})).status,403)
+
  const members=await get(owner.cookie),e=members.body.staff.find(x=>x.role==='editor')
  assert.equal((await admin({action:'staff',id:e.user_id,role:'editor',active:false,display_name:e.display_name},owner.cookie)).status,200)
  assert.equal((await get(editor)).status,401)

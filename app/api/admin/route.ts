@@ -3,8 +3,9 @@ import {randomUUID} from 'node:crypto'
 import {currentStaff,sameOrigin,STAFF_COLUMNS} from '@/lib/access'
 import {rows,one,exec,tx,audit} from '@/lib/db'
 import {newToken,hashToken} from '@/lib/password'
+import {contentNotice,verifyContentMedia} from '@/lib/team'
 import {canReadContent,canTransition,canSave,canAssign} from '@/lib/policy'
-import {KINDS,ROLES,STATUSES,INBOX_LABELS,allowedKind,canEdit,canPublish,canInbox,slugify,validatePayload,type Kind,type Status,type Content,type Staff,type InboxKind,type Inbox} from '@/crm/model'
+import {KINDS,ROLES,STATUSES,INBOX_LABELS,allowedKind,canEdit,canPublish,canInbox,slugify,validatePayload,type Kind,type Status,type Content,type Staff,type InboxKind,type Inbox,titleOf} from '@/crm/model'
 import type {PoolConnection} from 'mysql2/promise'
 export const dynamic='force-dynamic'
 export const runtime='nodejs'
@@ -15,16 +16,17 @@ class Denied extends Error{constructor(message:string,public status=403){super(m
 const deny=(message:string,status=403):never=>{throw new Denied(message,status)}
 const normalize=(s:Staff)=>({...s,active:!!s.active})
 async function loadContent(db:PoolConnection,id:string){return one<Content>('SELECT * FROM mp_content WHERE id=? FOR UPDATE',[id],db)}
-async function snapshot(db:PoolConnection,c:Content,profile:Staff,action:string){
+async function snapshot(db:PoolConnection,c:Content,profile:Staff,action:string,changed:string[]=[]){
  await exec('INSERT INTO mp_revisions(content_id,version,payload,status,actor) VALUES(?,?,?,?,?)',[c.id,c.version,JSON.stringify(c.payload),c.status,profile.user_id],db)
  if(c.status==='published'&&action!=='assign'){
   const payload=validatePayload(c.kind,c.payload)
   await exec('INSERT INTO mp_public_content(content_id,kind,slug,payload,position) VALUES(?,?,?,?,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload),position=VALUES(position),published_at=UTC_TIMESTAMP(3)',[c.id,c.kind,c.slug,JSON.stringify(payload),c.position],db)
  }else if(c.status==='archived')await exec('DELETE FROM mp_public_content WHERE content_id=?',[c.id],db)
- await audit(db,profile.user_id,'content',c.id,action,{kind:c.kind,slug:c.slug,status:c.status,version:c.version,assignee:c.owner_id})
+ await audit(db,profile.user_id,'content',c.id,action,{kind:c.kind,slug:c.slug,status:c.status,version:c.version,assignee:c.owner_id,title:titleOf(c.payload),changed})
+ if(action==='assign'||action==='create'||action==='save'||action==='publish'||action==='transition')await contentNotice(db,c,profile,action)
 }
-async function finishSave(db:PoolConnection,c:Content,profile:Staff,publish:boolean,action:string){
- await snapshot(db,c,profile,action)
+async function finishSave(db:PoolConnection,c:Content,profile:Staff,publish:boolean,action:string,changed:string[]=[]){
+ await snapshot(db,c,profile,action,changed)
  if(!publish)return c
  if(!canPublish(profile.role,c.kind))deny('Publication non autorisée')
  for(const status of ['review','published'] as const){
@@ -85,6 +87,7 @@ export async function POST(req:Request){
    if(publish&&!canPublish(role,kind))deny('Publication non autorisée')
    if(b.action==='save'&&!b.id){
     const payload=validatePayload(kind,b.payload),position=Number(b.position??0)
+    await verifyContentMedia(db,payload)
     if(!Number.isInteger(position)||position<0||position>100000)deny('Ordre invalide',400)
     const slug=kind==='translations'?slugify(String(payload.lang)+'-'+String(payload.key)):b.slug||slugify(String(payload.title||payload.name||payload.text||'fiche'))+'-'+randomUUID().slice(0,8)
     if(typeof slug!=='string'||!/^[a-z0-9][a-z0-9-]{0,99}$/.test(slug))deny('Identifiant invalide',400)
@@ -101,10 +104,11 @@ export async function POST(req:Request){
    if(b.action==='save'){
     if(!canSave(profile,old))deny('Cette fiche doit être retirée de la validation avant modification',409)
     const payload=validatePayload(kind,b.payload),position=Number(b.position??0)
+    await verifyContentMedia(db,payload)
     if(kind==='translations'&&(payload.lang!==old.payload.lang||payload.key!==old.payload.key))deny('La langue et la clé d’un libellé existant ne peuvent pas changer.',400)
     if(!Number.isInteger(position)||position<0||position>100000)deny('Ordre invalide',400)
     await exec("UPDATE mp_content SET payload=?,position=?,status='draft',version=version+1,updated_at=UTC_TIMESTAMP(3) WHERE id=?",[JSON.stringify(payload),position,old.id],db)
-    const record=await finishSave(db,(await loadContent(db,old.id))!,profile,publish,'save');return {record}
+    const record=await finishSave(db,(await loadContent(db,old.id))!,profile,publish,'save',[...Object.keys(payload).filter(k=>JSON.stringify(payload[k])!==JSON.stringify(old.payload[k])),...(position!==old.position?['position']:[])]);return {record}
    }else if(b.action==='assign'){
     if(!canAssign(profile,kind)||!['draft','review','published'].includes(old.status)||!uuid(b.owner_id))deny('Affectation non autorisée')
     const editor=await one('SELECT user_id FROM mp_staff WHERE user_id=? AND role=? AND active=1 AND password_hash IS NOT NULL FOR UPDATE',[b.owner_id,'editor'],db)
