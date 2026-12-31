@@ -1599,7 +1599,7 @@ function renderJobs() {
       </div>
       <div class="flex items-center justify-between gap-2 pt-2 border-t border-un-100">
         <span class="text-[10px] text-slate-400">Échéance : ${mpEscape(j.deadline)}</span>
-        <a href="#/emploi/${encodeURIComponent(j.id)}" data-job-apply="${mpEscape(j.id)}" class="job-apply-trigger px-3 py-1.5 rounded-lg bg-un-500 hover:bg-un-600 text-white text-xs font-semibold transition-colors">${(I18N[state.lang] && I18N[state.lang].job_apply_btn) || 'Postuler'}</a>
+        <a href="#/emploi/${encodeURIComponent(j.id)}" data-job-apply="${mpEscape(j.id)}" class="job-apply-trigger px-3 py-1.5 rounded-lg bg-un-500 hover:bg-un-600 text-white text-xs font-semibold transition-colors">${mpEscape((I18N[state.lang] && I18N[state.lang].job_apply_btn) || 'Postuler')}</a>
       </div>
     </article>
   `).join('');
@@ -1723,7 +1723,7 @@ const mpDetailMain = document.getElementById('detail-page');
 const mpReportDetail = document.getElementById('report-detail');
 const mpJobDetail = document.getElementById('job-detail');
 const mpNotFoundDetail = document.getElementById('detail-not-found');
-const mpOriginalTitle = document.title;
+let mpOriginalTitle = document.title;
 let mpOpenRoute = '';
 let mpPreviousHomeScroll = 0;
 const jobForm = document.getElementById('job-apply-form');
@@ -1900,7 +1900,7 @@ async function mpLoadPublished(){
   }
   items('translations').forEach(o=>{if(Object.hasOwn(I18N,o.lang)&&Object.hasOwn(I18N[o.lang],o.key)&&o.key!=='dir'&&typeof o.value==='string')I18N[o.lang][o.key]=o.value;});
   const seo=items('seo').find(x=>x.id==='home');if(seo&&seo.description)document.querySelector('meta[name=description]')?.setAttribute('content',seo.description);
-  if(seo&&seo.title&&!location.hash.startsWith('#/'))document.title=seo.title;
+  if(seo&&seo.title){mpOriginalTitle=seo.title;if(!location.hash.startsWith('#/'))document.title=seo.title;}
   renderAdBanner();renderReports();renderJobs();renderSocialFeed();renderTweets();renderRadioStations();updateQuote();
   if(cfg||items('translations').length)applyLanguage(state.lang);
   // Met à jour la page ouverte si elle dépend d'une fiche publiée.

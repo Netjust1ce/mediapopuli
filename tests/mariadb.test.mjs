@@ -33,6 +33,22 @@ test('MariaDB réelle via API : comptes, rôles, états, publication, confidenti
  const editor=await create('editor'),reviewer=await create('reviewer'),reader=await create('reader'),recruiter=await create('recruiter')
  const ed=await get(editor);assert.equal(ed.status,200,JSON.stringify(ed.body));assert.equal(ed.body.content.length,0);assert.equal(ed.body.inbox.length,0);assert.equal(ed.body.staff.length,1)
  assert(!Object.hasOwn(ed.body.staff[0],'password_hash'))
+ // An original published item must be editable without deleting its live version.
+ const imported=(await get(owner.cookie)).body.content.find(x=>x.kind==='reports'&&x.status==='published')
+ assert(imported)
+ const editBody={action:'save',kind:'reports',id:imported.id,version:imported.version,position:imported.position,payload:{...imported.payload,title:'Titre corrigé du contenu initial'}}
+ const draft=await admin(editBody,owner.cookie);assert.equal(draft.status,200,JSON.stringify(draft.body));assert.equal(draft.body.record.status,'draft')
+ assert.equal((await pub()).body.items.find(x=>x.slug===imported.slug).payload.title,imported.payload.title)
+ const live=await admin({...editBody,version:draft.body.record.version,publish:true},reviewer);assert.equal(live.status,200,JSON.stringify(live.body));assert.equal(live.body.record.status,'published')
+ assert.equal((await pub()).body.items.find(x=>x.slug===imported.slug).payload.title,editBody.payload.title)
+ assert.equal((await pub()).body.items.length,40)
+ const editorId=(await get(editor)).body.profile.user_id
+ const assigned=await admin({action:'assign',kind:'reports',id:imported.id,version:live.body.record.version,owner_id:editorId},reviewer)
+ assert.equal(assigned.status,200,JSON.stringify(assigned.body));assert.equal((await pub()).body.items.find(x=>x.slug===imported.slug).payload.title,editBody.payload.title)
+ assert.equal((await admin({...editBody,version:assigned.body.record.version,publish:true},editor)).status,403)
+ const editorDraft=await admin({...editBody,version:assigned.body.record.version,payload:{...editBody.payload,title:'Proposition privée du rédacteur'}},editor)
+ assert.equal(editorDraft.status,200,JSON.stringify(editorDraft.body));assert.equal(editorDraft.body.record.status,'draft')
+ assert.equal((await pub()).body.items.find(x=>x.slug===imported.slug).payload.title,editBody.payload.title)
  const payload={title:'Reportage de test',theme:'Santé',format:'Écrit',region:'Dakar',readTime:'5 min',excerpt:'Fiche fictive',body:['Test'],image:'',videoUrl:''}
  const save=await admin({action:'save',kind:'reports',payload,position:123},editor);assert.equal(save.status,200,JSON.stringify(save.body))
  let c=save.body.record
@@ -67,6 +83,13 @@ test('MariaDB réelle via API : comptes, rôles, états, publication, confidenti
  assert.equal((await admin({action:'staff',id:e.user_id,role:'editor',active:false,display_name:e.display_name},owner.cookie)).status,200)
  assert.equal((await get(editor)).status,401)
  assert.equal((await request('/api/admin',{cookie:owner.cookie,origin:'https://external.invalid',body:{action:'staff'}})).status,403)
+ // Editing an existing static translation creates exactly one override.
+ const translation={action:'save',kind:'translations',payload:{title:'Titre accueil',lang:'fr',key:'hero_title',value:'Titre de test traduit'},position:0,publish:true}
+ const tr=await admin(translation,owner.cookie);assert.equal(tr.status,200,JSON.stringify(tr.body));assert.equal(tr.body.record.status,'published')
+ assert.equal((await pub()).body.items.find(x=>x.kind==='translations'&&x.payload.key==='hero_title').payload.value,'Titre de test traduit')
+ assert.equal((await admin(translation,owner.cookie)).status,409)
+ const tr2=await admin({...translation,id:tr.body.record.id,version:tr.body.record.version,payload:{...translation.payload,value:'Titre modifié'}},owner.cookie);assert.equal(tr2.status,200,JSON.stringify(tr2.body))
+ assert.equal((await pub()).body.items.find(x=>x.kind==='translations'&&x.payload.key==='hero_title').payload.value,'Titre modifié')
  const login=await auth({email:'owner@example.invalid',password:pass});assert.equal(login.status,200)
  const change=await auth({action:'password',current:pass,password:'Different-fictitious-passphrase-42!'},login.cookie);assert.equal(change.status,200);assert.equal((await get(login.cookie)).status,401);assert.equal((await get(owner.cookie)).status,401);assert.equal((await get(change.cookie)).status,200);assert.equal((await auth({action:'logout'},change.cookie)).status,200);assert.equal((await get(change.cookie)).status,401)
 })

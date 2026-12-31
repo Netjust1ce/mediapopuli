@@ -4,7 +4,7 @@ import {currentStaff,sameOrigin,STAFF_COLUMNS} from '@/lib/access'
 import {rows,one,exec,tx,audit} from '@/lib/db'
 import {newToken,hashToken} from '@/lib/password'
 import {canReadContent,canTransition,canSave,canAssign} from '@/lib/policy'
-import {KINDS,ROLES,STATUSES,INBOX_LABELS,allowedKind,canEdit,canInbox,slugify,validatePayload,type Kind,type Status,type Content,type Staff,type InboxKind,type Inbox} from '@/crm/model'
+import {KINDS,ROLES,STATUSES,INBOX_LABELS,allowedKind,canEdit,canPublish,canInbox,slugify,validatePayload,type Kind,type Status,type Content,type Staff,type InboxKind,type Inbox} from '@/crm/model'
 import type {PoolConnection} from 'mysql2/promise'
 export const dynamic='force-dynamic'
 export const runtime='nodejs'
@@ -17,11 +17,22 @@ const normalize=(s:Staff)=>({...s,active:!!s.active})
 async function loadContent(db:PoolConnection,id:string){return one<Content>('SELECT * FROM mp_content WHERE id=? FOR UPDATE',[id],db)}
 async function snapshot(db:PoolConnection,c:Content,profile:Staff,action:string){
  await exec('INSERT INTO mp_revisions(content_id,version,payload,status,actor) VALUES(?,?,?,?,?)',[c.id,c.version,JSON.stringify(c.payload),c.status,profile.user_id],db)
- if(c.status==='published'){
+ if(c.status==='published'&&action!=='assign'){
   const payload=validatePayload(c.kind,c.payload)
   await exec('INSERT INTO mp_public_content(content_id,kind,slug,payload,position) VALUES(?,?,?,?,?) ON DUPLICATE KEY UPDATE payload=VALUES(payload),position=VALUES(position),published_at=UTC_TIMESTAMP(3)',[c.id,c.kind,c.slug,JSON.stringify(payload),c.position],db)
  }else if(c.status==='archived')await exec('DELETE FROM mp_public_content WHERE content_id=?',[c.id],db)
  await audit(db,profile.user_id,'content',c.id,action,{kind:c.kind,slug:c.slug,status:c.status,version:c.version,assignee:c.owner_id})
+}
+async function finishSave(db:PoolConnection,c:Content,profile:Staff,publish:boolean,action:string){
+ await snapshot(db,c,profile,action)
+ if(!publish)return c
+ if(!canPublish(profile.role,c.kind))deny('Publication non autorisée')
+ for(const status of ['review','published'] as const){
+  await exec('UPDATE mp_content SET status=?,version=version+1,updated_at=UTC_TIMESTAMP(3) WHERE id=?',[status,c.id],db)
+  c=(await loadContent(db,c.id))!
+  await snapshot(db,c,profile,status==='review'?'review':'publish')
+ }
+ return c
 }
 export async function GET(req:Request){
  try{
@@ -70,27 +81,32 @@ export async function POST(req:Request){
    if(!KINDS.includes(b.kind))throw new Denied('Module inconnu',400)
    const kind=b.kind as Kind
    if(!canEdit(role,kind))deny('Autorisation insuffisante')
+   const publish=b.action==='save'&&b.publish===true
+   if(publish&&!canPublish(role,kind))deny('Publication non autorisée')
    if(b.action==='save'&&!b.id){
     const payload=validatePayload(kind,b.payload),position=Number(b.position??0)
     if(!Number.isInteger(position)||position<0||position>100000)deny('Ordre invalide',400)
-    const slug=b.slug||slugify(String(payload.title||payload.name||payload.text||'fiche'))+'-'+randomUUID().slice(0,8)
+    const slug=kind==='translations'?slugify(String(payload.lang)+'-'+String(payload.key)):b.slug||slugify(String(payload.title||payload.name||payload.text||'fiche'))+'-'+randomUUID().slice(0,8)
     if(typeof slug!=='string'||!/^[a-z0-9][a-z0-9-]{0,99}$/.test(slug))deny('Identifiant invalide',400)
     if(['settings','rates','seo'].includes(kind)&&slug!==({settings:'website',rates:'production',seo:'home'} as Record<string,string>)[kind])deny('Identifiant réservé',400)
+    if(kind==='translations'&&await one('SELECT id FROM mp_content WHERE kind=? AND JSON_UNQUOTE(JSON_EXTRACT(payload, ?))=? AND JSON_UNQUOTE(JSON_EXTRACT(payload, ?))=? LIMIT 1 FOR UPDATE',['translations','$.lang',String(payload.lang),'$.key',String(payload.key)],db))deny('Ce libellé existe déjà. Actualisez la liste et modifiez la fiche existante.',409)
     const id=randomUUID()
     await exec('INSERT INTO mp_content(id,kind,slug,payload,position,owner_id,status) VALUES(?,?,?,?,?,?,?)',[id,kind,slug,JSON.stringify(payload),position,profile.user_id,'draft'],db)
-    const record=(await loadContent(db,id))!;await snapshot(db,record,profile,'create');return {record}
+    const record=await finishSave(db,(await loadContent(db,id))!,profile,publish,'create');return {record}
    }
    if(!uuid(b.id)||!Number.isInteger(b.version))throw new Denied('Fiche invalide',400)
    const old=await loadContent(db,b.id)
    if(!old||old.kind!==kind||!canReadContent(profile,old))throw new Denied('Fiche introuvable',404)
    if(old.version!==b.version)deny('Version modifiée par un collègue. Actualisez la fiche.',409)
    if(b.action==='save'){
-    if(!canSave(profile,old))deny('Rouvrez la fiche en brouillon avant de la modifier',409)
+    if(!canSave(profile,old))deny('Cette fiche doit être retirée de la validation avant modification',409)
     const payload=validatePayload(kind,b.payload),position=Number(b.position??0)
+    if(kind==='translations'&&(payload.lang!==old.payload.lang||payload.key!==old.payload.key))deny('La langue et la clé d’un libellé existant ne peuvent pas changer.',400)
     if(!Number.isInteger(position)||position<0||position>100000)deny('Ordre invalide',400)
     await exec("UPDATE mp_content SET payload=?,position=?,status='draft',version=version+1,updated_at=UTC_TIMESTAMP(3) WHERE id=?",[JSON.stringify(payload),position,old.id],db)
+    const record=await finishSave(db,(await loadContent(db,old.id))!,profile,publish,'save');return {record}
    }else if(b.action==='assign'){
-    if(!canAssign(profile,kind)||!['draft','review'].includes(old.status)||!uuid(b.owner_id))deny('Affectation non autorisée')
+    if(!canAssign(profile,kind)||!['draft','review','published'].includes(old.status)||!uuid(b.owner_id))deny('Affectation non autorisée')
     const editor=await one('SELECT user_id FROM mp_staff WHERE user_id=? AND role=? AND active=1 AND password_hash IS NOT NULL FOR UPDATE',[b.owner_id,'editor'],db)
     if(!editor)deny('Compte éditeur inactif ou introuvable',409)
     await exec('UPDATE mp_content SET owner_id=?,version=version+1,updated_at=UTC_TIMESTAMP(3) WHERE id=?',[b.owner_id,old.id],db)

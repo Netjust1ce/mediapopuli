@@ -1,7 +1,8 @@
+import translations from './translations.json'
 export const ROLES=['owner','admin','editor','reviewer','recruiter','commercial','data_manager','technician','reader'] as const
 export type Role=typeof ROLES[number]
 export const ROLE_LABELS:Record<Role,string>={owner:'Super-administrateur',admin:'Administrateur',editor:'Rédacteur / éditeur',reviewer:'Rédacteur en chef',recruiter:'Responsable recrutement',commercial:'Responsable commercial',data_manager:'Gestionnaire des données',technician:'Technicien web / radio',reader:'Observateur'}
-export const ROLE_DESCRIPTIONS:Record<Role,string>={owner:'Contrôle complet, équipe et droits d’accès.',admin:'Pilotage des contenus, publication, demandes et journal.',editor:'Crée et édite ses propres brouillons, puis soumet à validation.',reviewer:'Valide, publie et archive les contenus éditoriaux.',recruiter:'Offres d’emploi et candidatures privées.',commercial:'Campagnes, devis, commandes et demandes de don.',data_manager:'Cartographie, données territoriales et demandes de téléchargement.',technician:'Radio et paramètres techniques du site.',reader:'Consultation des contenus uniquement.'}
+export const ROLE_DESCRIPTIONS:Record<Role,string>={owner:'Contrôle complet, équipe et droits d’accès.',admin:'Pilotage des contenus, publication, demandes et journal.',editor:'Crée et édite ses propres contenus, y compris publiés, puis soumet à validation.',reviewer:'Valide, publie et archive les contenus éditoriaux.',recruiter:'Offres d’emploi et candidatures privées.',commercial:'Campagnes, devis, commandes et demandes de don.',data_manager:'Cartographie, données territoriales et demandes de téléchargement.',technician:'Radio et paramètres techniques du site.',reader:'Consultation des contenus uniquement.'}
 export const STATUSES=['draft','review','published','archived'] as const
 export type Status=typeof STATUSES[number]
 export const STATUS_LABELS:Record<Status,string>={draft:'Brouillon',review:'À valider',published:'Publié',archived:'Archivé'}
@@ -21,6 +22,10 @@ export const MODULES={
  translations:{label:'Traductions',singular:'traduction',group:'Éditorial',description:'Surcharge manuelle des libellés de l’interface (FR, EN, AR, ES).',fields:[f('title','Nom','text',true),f('lang','Langue','select',true,['fr','en','ar','es']),f('key','Clé de traduction','text',true),f('value','Texte traduit','textarea',true)]},
  seo:{label:'Référencement',singular:'métadonnée',group:'Éditorial',description:'Métadonnées de l’accueil ; l’indexation de la maquette reste désactivée.',fields:[f('title','Titre SEO','text',true),f('description','Méta description','textarea',true)]},
 } as const satisfies Record<string,{label:string;singular:string;group:string;description:string;fields:Field[]}>
+export const TRANSLATIONS:Record<string,Record<string,string>>=translations
+export const TRANSLATION_LANGUAGES:Record<string,string>={fr:'Français',en:'English',ar:'العربية',es:'Español'}
+export const FIXED_SLUGS:Partial<Record<keyof typeof MODULES,string>>={settings:'website',rates:'production',seo:'home'}
+export const DEFAULT_SEO={title:'Mediapopuli — Développement Local au Sénégal | Reportages & Radio Communautaire',description:'MediaPopuli : reportages, données territoriales et radio communautaire pour le développement local au Sénégal.'}
 export type Kind=keyof typeof MODULES
 export const KINDS=Object.keys(MODULES) as Kind[]
 export type Payload=Record<string,unknown>
@@ -69,6 +74,7 @@ export function validatePayload(kind:Kind, input:unknown):Payload {
      result[field.key]=s
    }
  }
+ if(kind==='translations'&&(!Object.hasOwn(TRANSLATIONS,String(result.lang))||!Object.hasOwn(TRANSLATIONS[String(result.lang)],String(result.key))))throw Error('Ce libellé n’existe pas dans cette langue.')
  return result
 }
 export function slugify(value:string){return value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,85)||'fiche'}
