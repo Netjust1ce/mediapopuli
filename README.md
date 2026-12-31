@@ -1,12 +1,12 @@
 # MediaPopuli — développement CRM V2
 
-Le site public V1 est conservé visuellement dans `public/`. Le CRM Next.js est disponible à `/admin` après configuration de Supabase. Voir [documentation d’installation et de sécurité](docs/CRM.md). La branche principale n’est pas modifiée.
+Le site public V1 est conservé visuellement dans `public/`. Le CRM Next.js est disponible à `/admin` après configuration de MariaDB. Voir [documentation d’installation et de sécurité](docs/CRM.md). La branche principale n’est pas modifiée.
 
 ---
 
 # MediaPopuli — Maquette publique V1
 
-Première étape du projet, avant validation visuelle et migration vers Next.js / TypeScript / Supabase.
+Première étape du projet, avant validation visuelle et migration vers Next.js / TypeScript / MariaDB.
 Cette maquette HTML/CSS/JavaScript est fidèle au site fourni. Aucune publication en ligne n'a été effectuée.
 
 ## Ouvrir
@@ -29,7 +29,7 @@ La palette officielle #3898ec / #f38a0d / #0a2f55, les logos, les cinq visuels �
 - PDF/CSV générés à partir des données de démonstration d'origine; ces données doivent être validées avant publication. Les contenus éditoriaux et les offres exemples restent en français. La traduction intégrale relève du futur CRM.
 
 ## Étape suivante
-Après approbation : migration vers Next.js / TypeScript, modélisation Supabase, interface /admin authentifiée avec permissions, stockage médias, contenu multilingue, suivi des demandes, tarifs et campagnes, et intégration d'un prestataire de paiement.
+Après approbation : migration vers Next.js / TypeScript, modélisation MariaDB, interface /admin authentifiée avec permissions, stockage médias, contenu multilingue, suivi des demandes, tarifs et campagnes, et intégration d'un prestataire de paiement.
 
 ## Dépendances
 Tailwind CSS 3.4.17 (MIT), Lucide 0.460.0 (ISC), Leaflet 1.9.4 (BSD-2-Clause), jsPDF 2.5.1 (MIT), jsPDF-AutoTable 3.8.2 (MIT). Polices Inter et Source Serif 4 (SIL OFL), distribuées via Google Fonts. Fond de carte Esri avec les crédits affichés par Leaflet; contour simplifié de secours issu de https://github.com/johan/world.geo.json/blob/master/countries/SEN.geo.json (géodonnées Natural Earth).
